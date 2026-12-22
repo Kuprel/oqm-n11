@@ -1,0 +1,35 @@
+N11 cell certificate, local checks 22 December 2026, Linux x86_64, Python 3.12.3, g++ 13.3
+The Lean audit and kernel replay are in output/verification.txt.
+
+python3 -B cells/rebuild.py 14
+(the table of polar integrals matched its SHA-256)
+All projection intervals recomputed from the patterns.
+Sign pairs, latitudes 461 12
+Units of 10^-24
+First coefficient >= 691984116372765256466749
+Residual through 2047 <= 214100648803761501
+Degrees above 2047 <= 59606251062656333
+Lower numerator 691983842665865390048915
+v_proj >= 691983842665865390048915/1000000000000000000000000 and K_G(3) < 1445120447/10^9
+
+python3 -B cross_cells.py
+Independent estimates in units of 10^-24 691984116372765256466749 214100648803761501 59606251062656333
+Independent lower numerator 691983842665865390048915
+Difference from the first count 0
+
+python3 -B -m unittest test_cells
+Ran 5 tests in 27.729s
+OK
+
+Further tests of cells.cpp. They use scripts that are not in this repository.
+
+1. The 178 sector pairs of dense/signs.json written as cell patterns:
+   182272 intervals compared with dense/coefficients.txt and wide/coefficients.txt, none disjoint
+2. All 461 pairs by Gauss quadrature in the polar angle with SciPy's Legendre functions, odd degrees 1 to 25:
+   products outside their interval by more than 2e-13: 0
+   energies below their stored bound: 0
+   largest distance from an interval midpoint: 1.7e-13
+3. 12 pairs in double precision on a GPU, all 1,024 odd degrees:
+   products outside their interval by more than 1e-13: 0
+   energies below their stored bound: 0
+   largest distance from an interval midpoint: 1.2e-13

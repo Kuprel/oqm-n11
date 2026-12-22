@@ -1,8 +1,8 @@
-# A local model for the two-qubit Werner state at visibility 0.691981357
+# A local model for the two-qubit Werner state at visibility 0.691983842
 
 Brett Kuprel, 22 December 2026
 
-**Abstract.** We prove that the two-qubit Werner state with singlet weight at most $0.691981357365093494259608$ is Bell local for all projective measurements, so $K_G(3)\lt 1.445125638$. The proof is computer-assisted. Pairs of sign functions on the sphere are averaged over random rotations, and the resulting correlation is a finite Legendre sum whose coefficients are bounded with integer arithmetic. This paper contains the whole argument, including the step from finite lists of directions to all directions at once. The analytic part for finite lists is checked in Lean. The numerical bounds on the coefficients are checked by integer programs.
+**Abstract.** We prove that the two-qubit Werner state with singlet weight at most $0.691983842665865390048915$ is Bell local for all projective measurements, so $K_G(3)\lt 1.445120447$. The proof is computer-assisted. Pairs of sign functions on the sphere are averaged over random rotations, and the resulting correlation is a finite Legendre sum whose coefficients are bounded with integer arithmetic. This paper contains the whole argument, including the step from finite lists of directions to all directions at once. The analytic part, including that step, is checked in Lean. The numerical bounds on the coefficients are checked by integer programs.
 
 ## 1. Result
 
@@ -17,16 +17,16 @@ The state is *projectively local* if one probability space carries random signs 
 Put
 
 ```math
-r_0=\frac{691981357365093494259608}{10^{24}} .
+r_0=\frac{691983842665865390048915}{10^{24}} .
 ```
 
-**Theorem 1.** The state $\rho_v$ is projectively local for every $0\le v\le r_0$. Hence $v_{\rm proj}\ge r_0$ and $K_G(3)\le 1/r_0\lt 1.445125638$.
+**Theorem 1.** The state $\rho_v$ is projectively local for every $0\le v\le r_0$. Hence $v_{\rm proj}\ge r_0$ and $K_G(3)\le 1/r_0\lt 1.445120447$.
 
 Here $K_G(3)$ is the least $K$ with $`F\big((x_i\cdot y_j)_{ij}\big)\le K\max_{\alpha,\beta}F(\alpha\beta^T)`$ for all finite lists of unit vectors in $\mathbb R^3$, all real linear functionals $F$ on tables and all sign vectors $\alpha,\beta$. Acín, Gisin and Toner [1] showed $v_{\rm proj}=1/K_G(3)$. Theorem 1 needs only the easy direction, given at the end of Section 4.
 
 The previous published lower bounds are $0.69197438$ (Correia [2]) and $0.69197693$, from $K_G(3)\le1.44513487$ (Prospe Labs [3]). The best published upper bound is $0.6923560$ (Pokutta [4]). The exact value is open. Nothing here concerns general measurements.
 
-**Outline.** Section 2 turns a local Legendre sum into a visibility. Section 3 builds such a sum from pairs of functions on the sphere. Section 4 passes to all directions. Sections 5 to 8 give the functions and bound the coefficients. Section 9 adds up the bounds and Section 10 says what checks each step.
+**Outline.** Section 2 turns a local Legendre sum into a visibility. Section 3 builds such a sum from pairs of functions on the sphere. Section 4 passes to all directions. Sections 5 to 7 give the functions and bound the coefficients. Section 8 adds up the bounds and Section 9 says what checks each step.
 
 **Notation.** $\sigma$ is the uniform probability measure on $S^2$, and $P_n$ is the Legendre polynomial with $P_n(1)=1$. For bounded measurable $g$ on $S^2$ let
 
@@ -160,7 +160,7 @@ The theorem gives existence only. It does not give a formula for the model at $r
 
 **The constant.** If $r\gt0$ and $`r\,x_i\cdot y_j`$ is always local, then $rF(x_i\cdot y_j)\le\max_{\alpha,\beta}F(\alpha\beta^T)$ for every $F$, so $K_G(3)\le1/r$.
 
-*Proof of Theorem 1 from the estimates below.* Sections 5 to 9 give data for which (3) has only odd terms and $a_1-\sum_{n\gt1}|a_n|\ge r_0$. Theorem 7 and Proposition 2 make $`r\,x_i\cdot y_j`$ local for $`r=a_1-\sum_{n>1}|a_n|`$, hence for $r_0$ as well, since $0\in\mathcal C$. Theorem 8 and the two remarks finish the proof. $\square$
+*Proof of Theorem 1 from the estimates below.* Sections 5 to 8 give data for which (3) has only odd terms and $a_1-\sum_{n\gt1}|a_n|\ge r_0$. Theorem 7 and Proposition 2 make $`r\,x_i\cdot y_j`$ local for $`r=a_1-\sum_{n>1}|a_n|`$, hence for $r_0$ as well, since $0\in\mathcal C$. Theorem 8 and the two remarks finish the proof. $\square$
 
 ## 5. The sign functions and the mixture
 
@@ -172,11 +172,9 @@ e_n=\tfrac12\left(\|\Pi_nf\|^2+\|\Pi_ng\|^2\right),\qquad |c_n(f,g)|\le e_n,\qqu
 
 The inequality is Cauchy–Schwarz and the sum is Parseval's identity.
 
-**Sector signs.** Divide longitude into $N=2048$ equal sectors centered at $2\pi j/N$. A function is given by integers $|k_j|\lt512$ for $0\le j\lt1024$, continued by $k_{j+1024}=-k_j$. In sector $j$ it is $+1$ where the height $z$ exceeds $h_j=k_j/512$ and $-1$ below. There are 178 pairs in [dense/signs.json](dense/signs.json), of which 156 are used.
+**Cell patterns.** Divide longitude into $N=2048$ equal sectors centered at $2\pi j/N$ and the northern half sphere into 512 bands $k/512\lt z\lt(k+1)/512$. This makes $1{,}048{,}576$ cells. A function is given by a free choice of sign on each cell and is continued to the south by oddness. In sector $j$ it is stored as its sign $s_j$ just above the equator and the heights $0\lt k_1\lt k_2\lt\dots\lt512$ at which it reverses. There are 461 pairs $(f_i,g_i)$ in [cells/patterns.txt.xz](cells/README.md). They were found by a numerical search that lets every cell flip. The proof uses only the stored integers.
 
-**Band signs.** These depend on $z$ alone. Given heights $1\gt h_0\gt\dots\gt h_{m-1}\gt0$, in units of $2^{-22}$, start with $+1$ at the north pole, reverse at each height, and continue oddly to $z\lt0$. Three pairs of band signs have one or two heights on each side. Another 158 pairs have the form $(f,\pm f)$, where $f$ has between 25 and 491 heights. We call these 158 pairs *waves* and the other 159 pairs *ordinary*. The wave heights were chosen near zeros of Legendre polynomials so that each pair cancels one unwanted higher coefficient. The proof uses only the stored integers.
-
-**Weights.** [wide/law.json](wide/law.json) lists 84 latitude cosines and integer weights. The ordinary pairs have 1,933 positive weights, with sum $999999587027299351$. One of these pairs has weight zero. The waves all have latitude cosine $1$ and weights with sum $412972700672$. Every weight is divided by the total $1000000000000000023$ to give $p_{ij}$.
+**Weights.** [cells/law.json](cells/law.json) lists 12 latitude cosines $t_k$ with integer weights $q_k$ and one integer weight $w_i$ for each pair. All pairs use the same latitudes, so $p_{ik}=w_iq_k/(\sum w\sum q)$. All $t_k$ are at least $0.99997$, so this average only smooths $g$ at a small scale.
 
 **Filter.** Take $M=4000$ and, with $D=8003$, $s=2k+1$ and $u=s(D-s)$,
 
@@ -184,25 +182,19 @@ The inequality is Cauchy–Schwarz and the sum is Parseval's identity.
 b_k=u\,(2D^2+3u),\qquad 0\le k\le4000 .
 ```
 
-Since $F_n$ vanishes for $n\gt8000$ and even degrees drop out, only the 4,000 odd degrees from 1 to 7,999 occur in (3). They split as
+Since $F_n$ vanishes for $n\gt8000$ and even degrees drop out, only the 4,000 odd degrees from 1 to 7,999 occur in (3).
+
+## 6. Projections of cell patterns through degree 2047
+
+This section encloses $c_n$ and bounds $e_n$ from below for odd $n\le2047$. The results are stored as integers in units of $2^{-51}$ in [cells/coefficients.txt.xz](cells/README.md).
+
+**Fourier form.** Let $P_n^m$ be the associated Legendre functions with the Condon–Shortley sign, $`A_{n,m}=\sqrt{(n-m)!/(n+m)!}\,P_n^m`$ for $0\le m\le n$, and $`U_{n,m}(t)=\int_t^1A_{n,m}(z)\,dz`$. In sector $j$ let $f$ change by $d_{j,l}$ at height $h_{j,l}$, where $h_{j,0}=0$, $d_{j,0}=s_j$ and $d_{j,l}=\pm2$ for $l\ge1$. For odd $n$ the southern half contributes as much as the northern half. Integrating against the normalized harmonics gives the coefficient at order $m\ge0$,
 
 ```math
-a_n=a_n^{\rm ord}+a_n^{\rm wave}
+\mathrm{sinc}\Big(\frac{m\pi}N\Big)\,\frac1N\sum_{j=0}^{N-1}\sum_l d_{j,l}\,\sqrt{2n+1}\,U_{n,m}(h_{j,l})\,e^{-2\pi\mathrm i\,mj/N},\qquad \mathrm{sinc}\,u=\frac{\sin u}{u}. \tag{5}
 ```
 
-into the contributions of the two groups of pairs.
-
-## 6. Projections of sector signs through degree 2047
-
-This section encloses $c_n$ and bounds $e_n$ from below for odd $n\le2047$. The results are stored as integers in units of $2^{-51}$ in [dense/coefficients.txt](dense/coefficients.txt) and [wide/coefficients.txt](wide/coefficients.txt).
-
-**Fourier form.** Let $P_n^m$ be the associated Legendre functions with the Condon–Shortley sign, $`A_{n,m}=\sqrt{(n-m)!/(n+m)!}\,P_n^m`$ for $0\le m\le n$, and $`U_{n,m}(t)=\int_t^1A_{n,m}(z)\,dz`$. Integrating $2\cdot\mathbf 1_{z\gt h_j}-1$ over the sectors against the normalized harmonics gives the coefficient of a sector sign at order $m\ge0$,
-
-```math
-\frac{\mathrm{sinc}(m\pi/N)}N\sum_{j=0}^{N-1}\sqrt{2n+1}\,U_{n,m}(h_j)\,e^{-2\pi\mathrm i\,mj/N},\qquad \mathrm{sinc}u=\frac{\sin u}{u}. \tag{5}
-```
-
-For two signs, multiply real parts and imaginary parts, add, and count orders $m\gt0$ twice. This gives $c_n$. The squared norms give $e_n$. For odd $n$ and $t\gt0$, parity gives $U_{n,m}(-t)=U_{n,m}(t)$ for even $m$ and $2U_{n,m}(0)-U_{n,m}(t)$ for odd $m$, so nonnegative heights suffice.
+For two signs, multiply real parts and imaginary parts, add, and count orders $m\gt0$ twice. This gives $c_n$. The squared norms give $e_n$.
 
 **Raising the degree.** Fix $t=k/512\ge0$ and $q=\sqrt{1-t^2}$. Extend $A_{n,-m}=(-1)^mA_{n,m}$ and put $A_{n,m}=0$ for $|m|\gt n$. With $x_m=A_{n-1,m}(t)$ the standard recurrences combine to
 
@@ -241,29 +233,38 @@ without the last term when $m=n-1$. Both factors, of $q^2A_{n-1,m}$ and of $U_{n
 | At most 1,024 steps of (7), starting from error 2 | $2+1024(2^{22}+16)\lt2^{33}$ units |
 | After the factor $\sqrt{2n+1}\lt64$ and its rounding | below $2^{40}$ units, that is $2^{-56}$ |
 | After rounding to the mesh $1/S$, $S=2^{45}$ | below $0.501/S$ |
-| After the reflection rule for negative heights | below $2/S$ |
 
-In (5) write $`I=\sqrt{2n+1}\,U_{n,m}`$. By Cauchy–Schwarz $|I|\le2$, and the cosines, sines and sinc factors are stored with error at most $2/S$. Each summand then has error at most $(6+4/S)/S$. The average over $j$ inherits this bound. Its truncation adds $1/S$, the product with the sinc factor adds at most $2(2+8/S)/S$, and the last truncation adds $1/S$. Every real component of (5) is therefore within $16/S$ of its stored value.
-
-For stored components $\alpha,\beta$ in units of $1/S$, the exact product differs from $\alpha\beta$ by at most $16(|\alpha|+|\beta|+16)$, and the exact square of the first is at least $\max(0,|\alpha|-16)^2$. Adding these over the orders gives the interval for $c_n$ and the lower bound for $e_n$, rounded outward to $2^{-51}$. All intermediate integers are shown or checked to fit in 128 bits ([dense/dense.cpp](dense/dense.cpp), [wide/rebuild.py](wide/rebuild.py)).
-
-## 7. Projections of band signs through degree 7999
-
-A band sign has only the zonal coefficient $A_n/\sqrt{2n+1}$ in degree $n$. With
+In (5) write $`I=\sqrt{2n+1}\,U_{n,m}`$. By Cauchy–Schwarz $|I|\le2$. The cosines and sines are stored with error below $(1+2^{-20})/S$, so each product of a stored $I$ with a stored cosine is within $2.51/S$ of the true one. Products and sums are exact in 128-bit integers. If $`W=\frac1N\sum_{j,l}|d_{j,l}|`$, the average over $j$ is therefore within $2.51\,W/S$. Its truncation adds $1/S$. The average itself is at most one in magnitude, because for each sector $`\int_0^1(2n+1)A_{n,m}^2\,dz=1`$. So the error of the stored sinc factor adds at most $1.1/S$, and the last truncation adds $1/S$. Every real component of (5) is within $\varepsilon/S$ of its stored value, where
 
 ```math
-W_n(h)=(2n+1)\int_h^1P_n(z)\,dz=P_{n-1}(h)-P_{n+1}(h)=\frac{2n+1}{n+1}\left(P_{n-1}(h)-hP_n(h)\right), \tag{8}
+\varepsilon=\lceil 3W\rceil+4 .
 ```
 
-integration over the bands gives, for odd $n$,
+The program computes $W$ for each function.
+
+For stored components $\alpha,\beta$ of $f,g$ in units of $1/S$, with errors $\varepsilon_f,\varepsilon_g$, the exact product differs from $\alpha\beta$ by at most $\varepsilon_g|\alpha|+\varepsilon_f|\beta|+\varepsilon_f\varepsilon_g$, and the exact square of the first is at least $\max(0,|\alpha|-\varepsilon_f)^2$. Adding these over the orders gives the interval for $c_n$ and the lower bound for $e_n$, rounded outward to $2^{-51}$. The programs are [dense/dense.cpp](dense/dense.cpp) for the table of $I$, run with largest degree 2,047, and [cells/cells.cpp](cells/cells.cpp) for (5) and the products.
+
+## 7. The coefficients above degree 2047
+
+For $n\le2047$ every pair has an enclosure of $c_n$, and all pairs are combined before taking $|a_n|$. For $n\gt2047$ the energy that the lower degrees have not used gives a bound. Let $\beta_{n}$ be the certified lower bound on $e_n$ for pair $i$ and $`\varrho_i=1-\sum_{n\le2047}\beta_n`$. By (4),
 
 ```math
-A_n=(-1)^mW_n(0)+2\sum_{j=0}^{m-1}(-1)^jW_n(h_j). \tag{9}
+\sum_{2047\lt n\lt8000}|c_n(f_i,g_i)|\le\sum_{n\gt2047}e_n\le\varrho_i .
 ```
 
-For two band signs $c_n=A_nB_n/(2n+1)$ and $e_n=(A_n^2+B_n^2)/(2(2n+1))$.
+Put $`C_n=F_n\big|\sum_kq_kP_n(t_k)\big|/\sum_kq_k`$. Then
 
-**Lemma 10 (Legendre recurrence).** Compute $P_n(t)$, $|t|\le1$, from $P_{n+1}=\big((2n+1)tP_n-nP_{n-1}\big)/(n+1)$ with an error of at most one mesh unit in each new value, including $P_1=t$. Then the error in $P_n$ is at most $n(n+1)/2$ units.
+```math
+\sum_{2047\lt n\lt8000}|a_n|\ \le\ \Big(\max_{2047\lt n\lt8000}C_n\Big)\sum_i\frac{w_i}{\sum w}\,\varrho_i . \tag{8}
+```
+
+The latitudes were chosen to make $C_n$ small above degree 2,047 while keeping $C_1$ close to one. Here $\max C_n\lt0.000124$ and $1-C_1\lt0.0000022212$.
+
+## 8. The final count
+
+The values $P_n(t_k)$ come from the recurrence $P_{n+1}=\big((2n+1)tP_n-nP_{n-1}\big)/(n+1)$ on a mesh of $10^{-32}$.
+
+**Lemma 10 (Legendre recurrence).** Compute $P_n(t)$, $|t|\le1$, in this way with an error of at most one mesh unit in each new value, including $P_1=t$. Then the error in $P_n$ is at most $n(n+1)/2$ units.
 
 *Proof.* Follow a single error $\delta$ made at degree $k$. It satisfies the exact recurrence with $\epsilon_{k-1}=0$ and $\epsilon_k=\delta$. The quantity
 
@@ -273,65 +274,18 @@ For two band signs $c_n=A_nB_n/(2n+1)$ and $e_n=(A_n^2+B_n^2)/(2(2n+1))$.
 
 does not increase with $j$, because $\epsilon_{j+1}-t\epsilon_j=\frac{j}{j+1}(t\epsilon_j-\epsilon_{j-1})$. It starts at $\delta^2$, so $|\epsilon_j-t\epsilon_{j-1}|\le|\delta|$ and $|\epsilon_n|\le(n-k+1)|\delta|$. Sum over $1\le k\le n$. $\square$
 
-The program [wide/zones.cpp](wide/zones.cpp) evaluates (9) twice for each of the 164 lists of heights and all odd $n\le7999$. The first evaluation uses $P_{n-1}-P_{n+1}$ in (8), mesh $2^{-86}$ and truncation. The second uses the last form in (8), mesh $2^{-85}$ and rounding to nearest. Put $E=8000\cdot8001/2$. In the first, Lemma 10 for $P_{n-1}$ and $P_{n+1}$ gives $W_n$ an error of at most $2E$ mesh units. In the second, each rounding error is at most half a unit, so Lemma 10 bounds the error of $P_n$ by $n(n+1)/4$. The error of $W_n$ is then at most $2\left(\tfrac{(n-1)n}4+\tfrac{n(n+1)}4\right)=n^2\le2E$, plus one unit for the final division. The absolute sum of the multipliers in (9) is at most $1+2\cdot512=1025$. After conversion to units of $2^{-52}$ the errors are at most
-
-```math
-1+\frac{1025\cdot2E}{2^{34}}\lt5\qquad\text{and}\qquad1+\frac{1025(2E+1)}{2^{33}}\lt9 .
-```
-
-The program checks that the two results differ by at most 14 units. [wide/zones.py](wide/zones.py) uses the smallest interval containing both enclosures. For the waves it adds the signed intervals of $\pm A_n^2/(2n+1)$ with their weights, before any absolute value is taken.
-
-## 8. The coefficients above degree 2047
-
-For $n\le2047$ every pair has an enclosure of $c_n$, and all pairs are combined before taking $|a_n|$. For $n\gt2047$ we use $|a_n|\le|a_n^{\rm ord}|+|a_n^{\rm wave}|$. The wave part is enclosed directly by Section 7. The ordinary part is bounded by the energy that the lower degrees have not used.
-
-Fix an ordinary pair $i$. Let $\beta_n$ be the certified lower bound on $e_n$ for $n\le2047$, zero for larger $n$, and let $\varrho=1-\sum_n\beta_n$. Let $C_n$ be an upper bound on $F_n\big|\sum_jp_{ij}P_n(t_j)\big|$ for odd $2047\lt n\lt8000$ and zero otherwise. By (4) the pair contributes at most
-
-```math
-\sum_nC_n|c_n|\ \le\ \sum_n(e_n-\beta_n)C_n\ \le\ \varrho\max_nC_n . \tag{10}
-```
-
-**A constraint from three signs.** Any three signs satisfy $1-\alpha\beta-\beta\gamma+\alpha\gamma\ge0$. Take the values of one sign function $f$ at three successive points on a great circle with spacing $\arccos t$, and apply a uniform rotation. The mean of $f(x)f(y)$ at $x\cdot y=t$ is $`\sum_n\|\Pi_nf\|^2P_n(t)`$. This is Lemma 6 with $g=f$ summed over $n$, which is allowed because $\sum_n\Pi_nf=f$ in $L^2(\sigma)$. Average the result for $f$ and $g$:
-
-```math
-\sum_{n\ \mathrm{odd}}e_nD_n(t)\ge0,\qquad D_n(t)=1-2P_n(t)+P_n(2t^2-1). \tag{11}
-```
-
-**Lemma 11.** Let $\lambda_k\ge0$ and $t_k\in[-1,1]$, let $Z_n\ge\sum_k\lambda_kD_n(t_k)$, and let $\Theta\ge C_n+Z_n$ for **every** odd $n\ge1$. Then
-
-```math
-\sum_n(e_n-\beta_n)C_n\ \le\ \varrho\,\Theta+\sum_n\beta_nZ_n .
-```
-
-*Proof.* By (11) $\sum_ne_nZ_n\ge0$. Add it to the left side and write $e_n=(e_n-\beta_n)+\beta_n$. The first part gives at most $`\sum_n(e_n-\beta_n)\Theta=\varrho\,\Theta`$. $\square$
-
-For each pair the program uses one or two values $t_k$ from [wide/prices.json](wide/prices.json) and takes the better of (10) and Lemma 11. How those values were found does not matter for the proof.
-
-**Degrees above 7999.** Lemma 11 needs a bound on $D_n$ for infinitely many $n$, where $C_n=0$. The argument of Lemma 10 applied to $P_n$ itself shows that $(1-t^2)P_n^2+(P_{n-1}-tP_n)^2$ does not increase with $n$. With $\nu=7999$ and $0\lt t\lt1$ this gives, for all $n\ge\nu$,
-
-```math
-|P_n(t)|\le H(t)=\min\left(1,\sqrt{\frac{(1-t^2)P_\nu(t)^2+(P_{\nu-1}(t)-tP_\nu(t))^2}{1-t^2}}\right),
-```
-
-so $D_n(t)\le1+2H(t)+H(2t^2-1)$. The values $t_k$ used here have $2t_k^2-1\gt0$.
-
-## 9. The final count
-
-[verify_wide.py](verify_wide.py) reads the stored intervals and weights. It computes the exact fractions $F_n$ by integer convolution, evaluates $P_n(t_j)$ on a mesh of $10^{-32}$ with the error of Lemma 10, and rounds every contribution in the unfavorable direction. In units of $10^{-24}$ it finds the following.
+[verify_cells.py](verify_cells.py) reads the stored intervals and weights. It computes the exact fractions $F_n$ by integer convolution and rounds every contribution in the unfavorable direction. In units of $10^{-24}$ it finds the following.
 
 | Quantity | Bound |
 |---|---:|
-| $a_1$ | at least 691982744177232773758566 |
-| $\sum_{3\le n\le2047}\lvert a_n\rvert$ | at most 1330707253466806737 |
-| $\sum_{2047\lt n\lt8000}\lvert a_n^{\rm ord}\rvert$ | at most 43349225854936278 |
-| $\sum_{2047\lt n\lt8000}\lvert a_n^{\rm wave}\rvert$ | at most 12755659957755943 |
-| **$a_1-\sum_{n\gt1}\lvert a_n\rvert$** | **at least 691981357365093494259608** |
+| $a_1$ | at least 691984116372765256466749 |
+| $\sum_{3\le n\le2047}\lvert a_n\rvert$ | at most 214100648803761501 |
+| $\sum_{2047\lt n\lt8000}\lvert a_n\rvert$ | at most 59606251062656333 |
+| **$a_1-\sum_{n\gt1}\lvert a_n\rvert$** | **at least 691983842665865390048915** |
 
-The last line is the first minus the other three, and it is $10^{24}r_0$. The comparison $10^{9}\cdot10^{24}\lt1445125638\cdot10^{24}r_0$ is between integers. This completes the proof of Theorem 1. $\square$
+The last line is the first minus the other two, and it is $10^{24}r_0$. The comparison $10^{9}\cdot10^{24}\lt1445120447\cdot10^{24}r_0$ is between integers. This completes the proof of Theorem 1. $\square$
 
-With $\varrho\max C_n$ in place of Lemma 11 the bound is $0.691981352701184770152282$. Without the waves, and with the weights called `baseline` in the same file, it is $0.691981348868062473544329$. Both exceed the earlier bounds in Section 1.
-
-## 10. What checks each step
+## 9. What checks each step
 
 | Step | Lean | Integer programs |
 |---|---|---|
@@ -339,30 +293,29 @@ With $\varrho\max C_n$ in place of Lemma 11 the bound is $0.69198135270118477015
 | Proposition 2 and Lemma 3 | [TangentScore](N11/TangentScore.lean), [LegendreFrame](N11/LegendreFrame.lean), [HarmonicRounding](N11/HarmonicRounding.lean) | |
 | Lemmas 4, 5 and 6 | [Circle](N11/Average/Circle.lean), [Character](N11/Average/Character.lean), [Kernel](N11/Average/Kernel.lean) | |
 | Theorem 7 | `Mixture.identity` in [Response](N11/Average/Response.lean) | |
-| Sector and band signs are measurable, bounded and odd | [Signs](N11/Average/Signs.lean) | |
-| Finite lists at $r_0$, given the four bounds of Section 9 | `wide_certificate` and `sign_certificate` in [Wide/Identity](N11/Wide/Identity.lean) | |
-| Theorem 8, from finite lists to all directions | not formalized | |
-| Lemma 9, Lemma 11 and the decay used above degree 7999, as separate inequalities | [Stability](N11/Dense/Stability.lean), [HarmonicTail](N11/HarmonicTail.lean), [Envelope](N11/Dense/Envelope.lean) | |
-| Formulas (5) to (9) and their rounding errors | not formalized | [rebuild.py](wide/rebuild.py), [zones.py](wide/zones.py) |
-| The four bounds of Section 9 | not formalized | [verify_wide.py](verify_wide.py), [cross_wide.py](cross_wide.py) |
+| Theorem 8, from finite lists to all directions | `one_model` and `born_model` in [AllDirections](N11/AllDirections.lean) | |
+| Cell patterns are measurable, bounded and odd | [Cells/Signs](N11/Cells/Signs.lean) | |
+| Theorem 1 for all directions, given the three bounds of Section 8 | `pattern_certificate` in [Cells/Identity](N11/Cells/Identity.lean) | |
+| Lemma 9 and the energy argument of Lemma 10, as separate inequalities | [Stability](N11/Dense/Stability.lean), [HarmonicTail](N11/HarmonicTail.lean) | |
+| Formulas (5) to (7) and their rounding errors | not formalized | [rebuild.py](cells/rebuild.py) |
+| The three bounds of Section 8 | not formalized | [verify_cells.py](verify_cells.py), [cross_cells.py](cross_cells.py) |
 
 In Lean the coefficient $c_n(f,g)$ is defined as $`(2n+1)\iint f(u)g(w)P_n(u\cdot w)\,d\sigma\,d\sigma`$. The measure $\sigma$ is the image of Haar measure on $O(3)$, and `surface_unique` proves that it is the only rotation-invariant probability measure on the sphere. The Lean proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. The proofs of Lemmas 4 to 6 there are elementary and do not use spherical harmonics.
 
-The two scripts for Section 9 use different arithmetic but share the stored projection table and the values in `prices.json`. The programs for Sections 6 and 7 rebuild that table from the integers defining the sign functions.
+The two scripts for Section 8 use different arithmetic but share the stored projection table. The program for Section 6 rebuilds that table from the patterns. Two further tests of that program are recorded in [cells/verification.txt](cells/verification.txt).
 
 **Replay.** With Python 3.9 or later and no other package:
 
 ```sh
-python3 -B -m unittest test_verify test_response test_dense test_wide
-python3 -B verify_wide.py
-python3 -B cross_wide.py
+python3 -B -m unittest test_cells
+python3 -B verify_cells.py
+python3 -B cross_cells.py
 ```
 
-Rebuilding the tables needs a C++17 compiler, GMP and about 4.4 GB of temporary space:
+Rebuilding the table needs a C++17 compiler, GMP and about 4.4 GB of temporary space:
 
 ```sh
-python3 -B wide/zones.py
-python3 -B wide/rebuild.py
+python3 -B cells/rebuild.py
 ```
 
 The Lean build and audit, after `lake exe cache get`:
@@ -371,11 +324,13 @@ The Lean build and audit, after `lake exe cache get`:
 python3 -B audit.py
 ```
 
-## 11. Limits and credits
+## 10. Limits and credits
 
-For the sign functions used here, no choice of weights and latitudes in (3) gives a margin of $0.69198245$ or more. This remains true if any pairs with $|c_1|\le0.006$ are added ([wide/LIMIT.md](wide/LIMIT.md)). A clear improvement needs new sign functions. This limits the method and is not an upper bound on $v_{\rm proj}$.
+**What is left.** A numerical search over all cell patterns suggests that $v_{\rm proj}$ is below about $0.691987$ ([upper/CEILING.md](upper/CEILING.md)). If so, $r_0$ is within about $0.000003$ of the exact value and most of the interval up to $0.6923560$ comes from the upper bound. This is evidence and not a proof, because the search may miss better patterns.
 
-The method, the first sector signs and the bound in Lemma 3 are due to Marseille Team Maths [5]. Their data are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the sector signs here are modified and refined from them. Choosing the latitude conditionally on the pair is due to Pokutta [6]. New here are the finer sector signs, the computation through degree 2,047, the joint weights, the waves, and Lemma 11 with its extension to all higher degrees. No data from [2] or [3] is used, and the proof in [3] was not checked.
+An earlier version of this work reached $0.691981357$ with one reversal per sector and oscillating bands ([wide/README.md](wide/README.md)). Those functions cannot reach $0.69198245$ with any weights and latitudes ([wide/LIMIT.md](wide/LIMIT.md)). The new patterns pass that limit.
+
+The method, the first sector signs and the bound in Lemma 3 are due to Marseille Team Maths [5]. Their data are licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the search for the patterns here started in part from refined versions of them. Pokutta [6] introduced latitudes chosen conditionally on the pair, which the earlier version used. The parts added here to [5] and [6] are the free cell patterns, the computation through degree 2,047, and the Lean proofs of Theorems 7 and 8. No data from [2] or [3] is used, and the proof in [3] was not checked.
 
 The arguments, programs, Lean proofs and text were produced with AI coding assistants under the author's direction. No one outside the project has reviewed the proof.
 

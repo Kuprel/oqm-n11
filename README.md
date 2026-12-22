@@ -1,24 +1,34 @@
 # N11 · A better local model for two-qubit Werner states
 
-The [degree-2,047 calculation with alternating bands](wide/README.md) gives the computer-assisted lower bound **$v_{\rm proj}\ge 0.691981357365093494259608$**, hence $`K_G(3)\lt 1.445125638`$. It covers single-copy projective measurements on the two-qubit Werner state. The [paper](paper.md) gives the whole proof in one place, including the step from finite lists of directions to all directions. The sharp value remains open. [Reading order](#reading-order-and-credits) and credits are at the end.
+A [certificate with free sign patterns](cells/README.md) gives the computer-assisted lower bound **$v_{\rm proj}\ge 0.691983842665865390048915$**, hence $`K_G(3)\lt 1.445120447`$. It covers single-copy projective measurements on the two-qubit Werner state. The [paper](paper.md) gives the whole proof in one place, including the step from finite lists of directions to all directions. The sharp value remains open. [Reading order](#reading-order-and-credits) and credits are at the end.
 
-The lower bound was submitted to Open Quantum Problems on 22 December 2026 as [issue 192](https://github.com/jpbruneton/open_quantum_problems/issues/192) and has not been reviewed yet.
+The lower bound was submitted to Open Quantum Problems on 22 December 2026 as [issue 192](https://github.com/jpbruneton/open_quantum_problems/issues/192), first at $0.691981357365$. It has not been reviewed yet.
 
-The [angular upper bound](upper/README.md) now has a [local check of the small-moment case](upper/MOMENTS.md). The remaining numerical input is the cap estimate from [Pokutta’s dyadic rotations](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations). The exhaustive rotation search behind that estimate has not been rerun here. With that input the interval is
+The [angular upper bound](upper/README.md) has a [local check of the small-moment case](upper/MOMENTS.md). The remaining numerical input is the cap estimate from [Pokutta’s dyadic rotations](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations). The exhaustive rotation search behind that estimate has not been rerun here. With that input the interval is
 
 ```math
-0.691981357365093494259608 \le v_{\rm proj}<0.69235534478.
+0.691983842665865390048915 \le v_{\rm proj}<0.69235534478.
 ```
 
 Here $v$ is the singlet weight in $v|\psi^-\rangle\langle\psi^-|+(1-v)I/4$. A complete solution would identify a single threshold, prove locality through that value and prove the existence of a finite Bell violation at each higher visibility. General POVMs have a separate threshold.
 
 ## Current result and replay
 
-The interval has width $0.000373987414906505740392$. Computing a longer projection table and optimizing the mixture improved the lower bound by $0.000002968604548371763417$. Without the 158 new alternating pairs the checked value is $0.691981348868062473544329$.
-
-A [separate limit on the method](wide/LIMIT.md) bounds the best coefficient margin below $0.69198245$ for the saved sector signs and bands, even with arbitrary latitude distributions and any additional sign pairs satisfying $|c_1|\le0.006$. This leaves less than 0.3% of the interval available by changing those weights, angles and low-first-harmonic pairs. The actual threshold can be higher.
+The interval has width $0.000371502114134609951085$. A [numerical search](upper/CEILING.md) suggests that the threshold is below about $0.691987$, so most of this width would come from the upper bound. That is evidence and not a proof.
 
 From the repository root with Python 3.9 or later run
+
+```sh
+python3 -B -m unittest test_cells
+python3 -B verify_cells.py
+python3 -B cross_cells.py
+```
+
+See the [rebuild command](cells/README.md#replay), the [Lean theorem assuming three numerical bounds](N11/Cells/Identity.lean), the [verification record](cells/verification.txt) and the [upper-bound checks](upper/README.md#replay). The integral identity and the step to all directions are proved in Lean. The numerical interval computations are outside Lean.
+
+## Earlier certificate with alternating bands
+
+The [degree-2,047 calculation with alternating bands](wide/README.md) gave $v_{\rm proj}\ge 0.691981357365093494259608$. Without the 158 alternating pairs the checked value is $0.691981348868062473544329$. A [separate limit on the method](wide/LIMIT.md) shows that its sign functions stay below $0.69198245$ with any weights and latitudes, even with any additional pairs satisfying $|c_1|\le0.006$. The new pairs pass that limit.
 
 ```sh
 python3 -B -m unittest test_verify test_response test_dense test_wide
@@ -26,8 +36,6 @@ python3 -B verify_wide.py
 python3 -B cross_wide.py
 python3 -B limit_wide.py
 ```
-
-See the [rebuild commands](wide/README.md#replay), [Lean theorem assuming four numerical bounds](N11/Wide/Identity.lean), [verification record](wide/verification.txt) and [upper-bound checks](upper/README.md#replay). The integral identity is proved in Lean. The numerical interval computations are outside Lean.
 
 ## Earlier 2,048-sector certificate
 
@@ -144,26 +152,29 @@ The [audit](audit.py) builds the [full library](N11.lean), including the [noisy 
 
 - [Response](N11/Average/Response.lean) proves the integral identity (`Mixture.identity`) for every finite mixture of measurable responses bounded by one. The other files in [Average](N11/Average) supply the circle average, the nonnegative filter and Haar measure on the sphere.
 - [Signs](N11/Average/Signs.lean) defines the sector and band signs and proves they are measurable, bounded and odd.
-- [Wide/Identity](N11/Wide/Identity.lean) proves the endpoint from four numerical bounds on explicit coefficients.
+- [Wide/Identity](N11/Wide/Identity.lean) proves the earlier endpoint from four numerical bounds on explicit coefficients.
+- [AllDirections](N11/AllDirections.lean) proves that locality for all finite lists of directions gives one local model for all directions at once.
+- [Cells/Signs](N11/Cells/Signs.lean) proves that every cell pattern is measurable, bounded and odd. [Cells/Identity](N11/Cells/Identity.lean) proves the current endpoint for all directions from three numerical bounds.
 
 The projection integrals for the supplied signs and the integer verification remain outside Lean. [CheckWerner](checks/CheckWerner.lean) lists the precise audited declarations.
 
 ## Reading order and credits
 
-The [paper](paper.md) is self-contained. The four notes behind it have more detail on the data and the earlier versions. Read them in this order.
+The [paper](paper.md) is self-contained. The notes behind it have more detail on the data and the earlier versions. Read them in this order.
 
 1. [response/README.md](response/README.md) has the local model, the polynomial and the proof that its coefficient margin is a visibility.
 2. [NOTE.md](NOTE.md) has the measurement convention, the rotation law and the inequality that limits the tail.
 3. [dense/README.md](dense/README.md) has the recurrence for the projections, with its rounding errors.
-4. [wide/README.md](wide/README.md) has the final data and the numbers.
+4. [wide/README.md](wide/README.md) has the extension to degree 2,047.
+5. [cells/README.md](cells/README.md) has the current data and numbers.
 
 The method and the starting data are not mine.
 
-- The sector sign profiles come from [Marseille Team Maths](https://hexagonmath.org/2612.01243v1), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The files `response/signs.json` and `dense/signs.json` are modified and refined versions of that data. The harmonic construction, the central rotation filter and the way of bounding the spherical integrals are also from that paper.
+- The sector sign profiles come from [Marseille Team Maths](https://hexagonmath.org/2612.01243v1), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The files `response/signs.json` and `dense/signs.json` are modified and refined versions of that data. The search for the patterns in `cells` started in part from them. The harmonic construction, the central rotation filter and the way of bounding the spherical integrals are also from that paper.
 - Choosing the latitude conditionally on the profile is due to [Sebastian Pokutta](https://lemmata.iol.berlin/grothendieck-lower-bounds/profile-latitudes).
 - The relation $v_{\rm proj}=1/K_G(3)$ is due to [Acín, Gisin and Toner](https://arxiv.org/abs/quant-ph/0606138).
 - Tomás Correia obtained $`v_{\rm proj}\gt 0.69197438`$, also starting from the Marseille profiles ([19 December 2026](https://doi.org/10.5281/zenodo.25418786)). Prospe Labs obtained $K_G(3)\le1.4451349$, that is $v_{\rm proj}\ge0.69197693$, with strategies of their own ([2 December 2026](https://github.com/Prospe-Labs/kg-window-bounds)). No data from either is used here.
 
 ## AI use
 
-Brett Kuprel directed the project. The arguments, software, Lean proofs and notes were produced with AI coding assistants. The project files do not record which assistant wrote which part. Anthropic Claude reran the checks in December 2026 and wrote this section.
+Brett Kuprel directed the project. The arguments, software, Lean proofs and notes were produced with AI coding assistants. The project files do not record which assistant wrote which part. Anthropic Claude reran the checks in December 2026, found the cell patterns, and wrote their certificate, the paper, the Lean proofs of the integral identity and of the step to all directions, and this section.

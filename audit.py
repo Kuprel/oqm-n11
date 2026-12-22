@@ -12,6 +12,8 @@ REPORTS = {
     "dense": (13, ["N11/Dense/*.lean"]),
     "wide": (7, ["N11/Wide/Endpoint.lean", "N11/Upper/Moments.lean"]),
     "identity": (5, ["N11/Wide/Identity.lean"]),
+    "cells": (4, ["N11/Cells/Identity.lean"]),
+    "directions": (4, ["N11/AllDirections.lean"]),
     "angular": (4, ["N11/Upper/Angular.lean"]),
 }
 

@@ -170,7 +170,7 @@ Consequently, using [Acín, Gisin and Toner](https://arxiv.org/abs/quant-ph/0606
 v_{\rm proj}<0.69235534478,\qquad K_G(3)>1.4443450282.
 ```
 
-The earlier dyadic bound was $`v_{\rm proj}\lt 0.692355902752`$. The change is $0.000000557972$. Combined with the [degree-2,047 certificate](../wide/README.md), the remaining interval has width $0.000373987414906505740392$. These statements concern single-copy projective tests. General POVMs have a separate threshold.
+The earlier dyadic bound was $`v_{\rm proj}\lt 0.692355902752`$. The change is $0.000000557972$. Combined with the [current lower bound](../cells/README.md), the remaining interval has width $0.000371502114134609951085$. These statements concern single-copy projective tests. General POVMs have a separate threshold.
 
 ## Replay
 

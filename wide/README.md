@@ -1,5 +1,7 @@
 # A stronger local model for the noisy singlet
 
+A [later certificate with free sign patterns](../cells/README.md) improves this bound. This page is kept as the record of the earlier one.
+
 This computer-assisted calculation for [N11](https://openquantumproblems.com/p/N11) gives
 
 ```math

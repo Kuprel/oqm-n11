@@ -1,20 +1,20 @@
-# ./verify.sh on Linux, 22 December 2026
+# The steps of ./verify.sh on Linux, 22 December 2026
 Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
-ℹ [8705/8751] Replayed N11.Dense.Envelope
+ℹ [8705/8754] Replayed N11.Dense.Envelope
 info: N11/Dense/Envelope.lean:55:0: 'N11.PolarEnvelope.step' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Dense/Envelope.lean:56:0: 'N11.PolarEnvelope.envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Dense/Envelope.lean:57:0: 'N11.PolarEnvelope.far_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8706/8751] Replayed N11.Dense.Stability
+ℹ [8706/8754] Replayed N11.Dense.Stability
 info: N11/Dense/Stability.lean:100:0: 'N11.PolarStep.row' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Dense/Stability.lean:101:0: 'N11.PolarStep.contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Dense/Stability.lean:102:0: 'N11.PolarStep.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Dense/Stability.lean:103:0: 'N11.PolarStep.split_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8707/8751] Replayed N11.Upper.Angular
+ℹ [8707/8754] Replayed N11.Upper.Angular
 info: N11/Upper/Angular.lean:107:0: 'N11.TriangleEnergy.sign_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Upper/Angular.lean:108:0: 'N11.TriangleEnergy.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Upper/Angular.lean:109:0: 'N11.TriangleEnergy.close_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Upper/Angular.lean:110:0: 'N11.TriangleEnergy.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
-⚠ [8736/8751] Replayed N11.Average.Response
+⚠ [8736/8754] Replayed N11.Average.Response
 warning: N11/Average/Response.lean:49:2: Try this: 
   letI̵
 
@@ -30,31 +30,43 @@ Hint: Omit it from the simp argument list.
   [apply] simp [filt_zero M b hb]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-ℹ [8739/8751] Replayed N11.Dense.Endpoint
-info: N11/Dense/Endpoint.lean:48:0: 'N11.TangentScore.dense_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: N11/Dense/Endpoint.lean:49:0: 'N11.TangentScore.dense_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: N11/Dense/Endpoint.lean:50:0: 'N11.TangentScore.dense_response' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8740/8751] Replayed N11.Dense.Functional
-info: N11/Dense/Functional.lean:79:0: 'N11.FixedResponses.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: N11/Dense/Functional.lean:80:0: 'N11.FixedResponses.expected_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: N11/Dense/Functional.lean:81:0: 'N11.FixedResponses.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8747/8751] Replayed N11.Upper.Moments
-info: N11/Upper/Moments.lean:57:0: 'N11.PolygonMoment.split' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: N11/Upper/Moments.lean:58:0: 'N11.PolygonMoment.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: N11/Upper/Moments.lean:59:0: 'N11.PolygonMoment.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8748/8751] Replayed N11.Wide.Endpoint
+ℹ [8739/8754] Replayed N11.Wide.Endpoint
 info: N11/Wide/Endpoint.lean:66:0: 'N11.TangentScore.wide_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Wide/Endpoint.lean:67:0: 'N11.TangentScore.wide_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Wide/Endpoint.lean:68:0: 'N11.TangentScore.three_parts' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Wide/Endpoint.lean:69:0: 'N11.TangentScore.wide_response' depends on axioms: [propext, Classical.choice, Quot.sound]
-ℹ [8749/8751] Built N11.Wide.Identity (31s)
+ℹ [8740/8754] Replayed N11.Wide.Identity
 info: N11/Wide/Identity.lean:92:0: 'N11.TangentScore.Mixture.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Wide/Identity.lean:93:0: 'N11.TangentScore.mixture_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Wide/Identity.lean:94:0: 'N11.TangentScore.wide_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Wide/Identity.lean:95:0: 'N11.TangentScore.sign_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: N11/Wide/Identity.lean:96:0: 'N11.TangentScore.surface_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [8750/8751] Built N11 (24s)
-Build completed successfully (8751 jobs).
+⚠ [8741/8754] Replayed N11.AllDirections
+warning: N11/AllDirections.lean:54:20: `MeasureTheory.Measure.coe_finset_sum` has been deprecated: Use `MeasureTheory.Measure.coe_finsetSum` instead
+warning: N11/AllDirections.lean:61:13: `MeasureTheory.integral_finset_sum_measure` has been deprecated: Use `MeasureTheory.integral_finsetSum_measure` instead
+info: N11/AllDirections.lean:171:0: 'N11.AllDirections.all_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/AllDirections.lean:172:0: 'N11.AllDirections.one_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/AllDirections.lean:173:0: 'N11.AllDirections.born_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/AllDirections.lean:174:0: 'N11.AllDirections.wide_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8742/8754] Replayed N11.Dense.Endpoint
+info: N11/Dense/Endpoint.lean:48:0: 'N11.TangentScore.dense_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/Dense/Endpoint.lean:49:0: 'N11.TangentScore.dense_reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/Dense/Endpoint.lean:50:0: 'N11.TangentScore.dense_response' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8743/8754] Replayed N11.Dense.Functional
+info: N11/Dense/Functional.lean:79:0: 'N11.FixedResponses.interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/Dense/Functional.lean:80:0: 'N11.FixedResponses.expected_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/Dense/Functional.lean:81:0: 'N11.FixedResponses.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8750/8754] Replayed N11.Upper.Moments
+info: N11/Upper/Moments.lean:57:0: 'N11.PolygonMoment.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/Upper/Moments.lean:58:0: 'N11.PolygonMoment.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/Upper/Moments.lean:59:0: 'N11.PolygonMoment.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8752/8754] Built N11.Cells.Identity (14s)
+info: N11/Cells/Identity.lean:84:0: 'N11.TangentScore.pattern_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/Cells/Identity.lean:85:0: 'N11.TangentScore.cell_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/Cells/Identity.lean:86:0: 'N11.TangentScore.cell_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: N11/Cells/Identity.lean:87:0: 'N11.TangentScore.pattern_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [8753/8754] Built N11 (18s)
+Build completed successfully (8754 jobs).
 auditing N11.GrothendieckThree
 auditing N11.SphereVariation
 auditing N11.TangentScore
@@ -85,6 +97,9 @@ auditing N11.Average.Kernel
 auditing N11.Average.Response
 auditing N11.Average.Signs
 auditing N11.SignAveraging
+auditing N11.Wide.Endpoint
+auditing N11.Wide.Identity
+auditing N11.AllDirections
 auditing N11.Dense.Endpoint
 auditing N11.Dense.Envelope
 auditing N11.Dense.Functional
@@ -97,10 +112,10 @@ auditing N11.MomentVisibility
 auditing N11.ResponseMargin
 auditing N11.Upper.Angular
 auditing N11.Upper.Moments
-auditing N11.Wide.Endpoint
-auditing N11.Wide.Identity
+auditing N11.Cells.Signs
+auditing N11.Cells.Identity
 auditing N11
-Checked 713 declarations, including 497 theorems.
+Checked 771 declarations, including 538 theorems.
 'N11.WernerLocality.certified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N11.WernerLocality.povm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N11.HarmonicTail.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -173,66 +188,77 @@ Checked 713 declarations, including 497 theorems.
 'N11.TangentScore.wide_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N11.TangentScore.sign_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N11.TangentScore.surface_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N11.TangentScore.pattern_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N11.TangentScore.cell_improvement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N11.TangentScore.cell_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N11.TangentScore.pattern_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N11.AllDirections.all_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N11.AllDirections.one_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N11.AllDirections.born_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'N11.AllDirections.wide_model' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N11.TriangleEnergy.sign_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N11.TriangleEnergy.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N11.TriangleEnergy.close_score' depends on axioms: [propext, Classical.choice, Quot.sound]
 'N11.TriangleEnergy.reciprocal' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked 76 named axiom reports.
+Checked 84 named axiom reports.
 replaying N11
-replaying N11.VisibilitySeries
-replaying N11.SphericalGradient
-replaying N11.WernerLocality
-replaying N11.HarmonicRounding
-replaying N11.WernerBound
-replaying N11.GrothendieckThree
-replaying N11.MomentVisibility
-replaying N11.Measurement
-replaying N11.SignAveraging
-replaying N11.BellEnumeration
-replaying N11.BellMomentBounds
+replaying N11.Dense.Endpoint
+replaying N11.Dense.Stability
+replaying N11.Dense.Envelope
+replaying N11.Dense.Functional
+replaying N11.AllDirections
+replaying N11.SphereVariation
 replaying N11.NoisyBell
-replaying N11.AngularFrame
-replaying N11.Average.Circle
+replaying N11.GrothendieckThree
+replaying N11.BellMomentBounds
+replaying N11.MomentVisibility
+replaying N11.WernerVisibility
+replaying N11.BellGrid
+replaying N11.Wide.Endpoint
+replaying N11.Wide.Identity
+replaying N11.WernerProjectors
+replaying N11.Measurement
+replaying N11.VisibilitySeries
+replaying N11.HarmonicRounding
+replaying N11.SignAveraging
+replaying N11.BellMoments
+replaying N11.SphericalGradient
+replaying N11.TangentScore
+replaying N11.WernerLocality
+replaying N11.WernerBound
+replaying N11.Upper.Moments
+replaying N11.Upper.Angular
+replaying N11.Cells.Identity
+replaying N11.Cells.Signs
+replaying N11.BellEnumeration
+replaying N11.LegendreFrame
 replaying N11.Average.Kernel
-replaying N11.Average.Basic
+replaying N11.Average.Character
+replaying N11.Average.Response
 replaying N11.Average.Rotation
+replaying N11.Average.Circle
 replaying N11.Average.Surface
 replaying N11.Average.Axis
-replaying N11.Average.Response
-replaying N11.Average.Spin
 replaying N11.Average.Carry
-replaying N11.Average.Character
+replaying N11.Average.Spin
 replaying N11.Average.Signs
-replaying N11.HarmonicTail
-replaying N11.WernerVisibility
-replaying N11.Upper.Angular
-replaying N11.Upper.Moments
-replaying N11.SphereVariation
-replaying N11.LegendreFrame
-replaying N11.BellMoments
-replaying N11.LegendreModes
-replaying N11.ZonalDerivatives
+replaying N11.Average.Basic
+replaying N11.AngularFrame
 replaying N11.RaisedHarmonics
-replaying N11.TangentScore
+replaying N11.HarmonicTail
+replaying N11.LegendreModes
 replaying N11.ResponseMargin
-replaying N11.Dense.Stability
-replaying N11.Dense.Functional
-replaying N11.Dense.Endpoint
-replaying N11.Dense.Envelope
-replaying N11.BellGrid
-replaying N11.WernerProjectors
-replaying N11.Wide.Identity
-replaying N11.Wide.Endpoint
-Axiom audit and kernel replay passed for all 45 N11 modules.
+replaying N11.ZonalDerivatives
+Axiom audit and kernel replay passed for all 48 N11 modules.
 
-python3 -B -m unittest test_verify test_response test_dense test_wide
-Ran 35 tests in 68.445s
+python3 -B -m unittest test_verify test_response test_dense test_wide test_cells
+Ran 40 tests (12 + 14 + 9 + 5, run in parallel)
 OK
 
 python3 -B -m unittest series/ test_series
-Ran 7 tests in 2.629s
+Ran 7 tests
 OK
 
 python3 -B -m unittest upper/ test_upper test_moments
-Ran 13 tests in 9.284s
+Ran 13 tests
 OK

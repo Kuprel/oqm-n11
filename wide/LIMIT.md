@@ -1,12 +1,12 @@
 # A limit on using low first harmonics to cancel errors
 
-The [new lower bound](README.md) is $0.691981357365093494259608$. The following family has best coefficient margin **strictly below $0.69198245$**.
+The lower bound of [this certificate](README.md) is $0.691981357365093494259608$. The following family has best coefficient margin **strictly below $0.69198245$**.
 
 * Take any of the 177 distinct sector pairs in [the sector data](../dense/signs.json), the [earlier strip](../dense/strip.json), or any of the three band pairs in [law.json](law.json).
 * Also allow **any** pair of bounded odd responses on the sphere with degree-one projection product $|c_1|\le0.006$. This includes all 158 alternating pairs in the new mixture.
 * Permit arbitrary mixtures, sign flips, exchanges of sides, a separate arbitrary distribution of latitude cosines for each pair, and further isotropic averaging.
 
-The upper limit applies to $`L(a)=a_1-\sum_{n\gt 1}|a_n|`$ for mixtures of those responses. It gives no upper bound on N11. The remaining possible gain in $L$ is less than $0.000001092634906505740392$. This is about $`0.2922\%`$ of the interval to the [conditional upper bound](../upper/README.md). Within the coefficient method, surpassing the limit requires a different pair with $`|c_1|\gt 0.006`$. A rotation of one side relative to the other can change its projection products and thus count as a different pair.
+The upper limit applies to $`L(a)=a_1-\sum_{n\gt 1}|a_n|`$ for mixtures of those responses. It gives no upper bound on N11. The remaining possible gain in $L$ is less than $0.000001092634906505740392$. This is about $`0.2922\%`$ of the interval at that time to the [conditional upper bound](../upper/README.md). Within the coefficient method, surpassing the limit requires a different pair with $`|c_1|\gt 0.006`$. A rotation of one side relative to the other can change its projection products and thus count as a different pair.
 
 ## A single functional for all the mixtures
 
