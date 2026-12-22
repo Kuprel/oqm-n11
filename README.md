@@ -1,6 +1,8 @@
 # N11 · A better local model for two-qubit Werner states
 
-The [degree-2,047 calculation with alternating bands](wide/README.md) gives the computer-assisted lower bound **$v_{\rm proj}\ge 0.691981357365093494259608$**, hence $`K_G(3)\lt 1.445125638`$. It covers finite, single-copy projective measurements on the two-qubit Werner state. The sharp value remains open. [Reading order](#reading-order-and-credits) and credits are at the end.
+The [degree-2,047 calculation with alternating bands](wide/README.md) gives the computer-assisted lower bound **$v_{\rm proj}\ge 0.691981357365093494259608$**, hence $`K_G(3)\lt 1.445125638`$. It covers single-copy projective measurements on the two-qubit Werner state. The [paper](paper.md) gives the whole proof in one place, including the step from finite lists of directions to all directions. The sharp value remains open. [Reading order](#reading-order-and-credits) and credits are at the end.
+
+The lower bound was submitted to Open Quantum Problems on 22 December 2026 as [issue 192](https://github.com/jpbruneton/open_quantum_problems/issues/192) and has not been reviewed yet.
 
 The [angular upper bound](upper/README.md) now has a [local check of the small-moment case](upper/MOMENTS.md). The remaining numerical input is the cap estimate from [Pokutta’s dyadic rotations](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations). The exhaustive rotation search behind that estimate has not been rerun here. With that input the interval is
 
@@ -25,7 +27,7 @@ python3 -B cross_wide.py
 python3 -B limit_wide.py
 ```
 
-See the [rebuild commands](wide/README.md#replay), [conditional Lean theorem](N11/Wide/Endpoint.lean), [verification record](wide/verification.txt) and [upper-bound checks](upper/README.md#replay). The numerical interval computations and the integral identity for the signs are outside Lean.
+See the [rebuild commands](wide/README.md#replay), [Lean theorem assuming four numerical bounds](N11/Wide/Identity.lean), [verification record](wide/verification.txt) and [upper-bound checks](upper/README.md#replay). The integral identity is proved in Lean. The numerical interval computations are outside Lean.
 
 ## Earlier 2,048-sector certificate
 
@@ -140,11 +142,15 @@ The [audit](audit.py) builds the [full library](N11.lean), including the [noisy 
 - [SignAveraging](N11/SignAveraging.lean) passes from measurable bounded responses to all finite projective tests.
 - [ResponseMargin](N11/ResponseMargin.lean) checks the arithmetic and the physical conclusion assuming the response identity and the two numerical coefficient bounds.
 
-The spherical averaging and projection integrals for the supplied signs and the integer verification remain outside Lean. [CheckWerner](checks/CheckWerner.lean) lists the precise audited declarations.
+- [Response](N11/Average/Response.lean) proves the integral identity (`Mixture.identity`) for every finite mixture of measurable responses bounded by one. The other files in [Average](N11/Average) supply the circle average, the nonnegative filter and Haar measure on the sphere.
+- [Signs](N11/Average/Signs.lean) defines the sector and band signs and proves they are measurable, bounded and odd.
+- [Wide/Identity](N11/Wide/Identity.lean) proves the endpoint from four numerical bounds on explicit coefficients.
+
+The projection integrals for the supplied signs and the integer verification remain outside Lean. [CheckWerner](checks/CheckWerner.lean) lists the precise audited declarations.
 
 ## Reading order and credits
 
-The proof of the lower bound is spread over four notes. Read them in this order.
+The [paper](paper.md) is self-contained. The four notes behind it have more detail on the data and the earlier versions. Read them in this order.
 
 1. [response/README.md](response/README.md) has the local model, the polynomial and the proof that its coefficient margin is a visibility.
 2. [NOTE.md](NOTE.md) has the measurement convention, the rotation law and the inequality that limits the tail.

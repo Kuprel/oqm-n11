@@ -11,6 +11,7 @@ REPORTS = {
     "series": (15, ["checks/CheckVisibilitySeries.lean"]),
     "dense": (13, ["N11/Dense/*.lean"]),
     "wide": (7, ["N11/Wide/Endpoint.lean", "N11/Upper/Moments.lean"]),
+    "identity": (5, ["N11/Wide/Identity.lean"]),
     "angular": (4, ["N11/Upper/Angular.lean"]),
 }
 

@@ -121,7 +121,7 @@ Both require C++17 and signed 128-bit integers. The sector rebuild also requires
 
 ## Lean scope
 
-[Endpoint.lean](../N11/Wide/Endpoint.lean) proves the comparison to the previous result, the three-part residual inequality, the reciprocal and locality at the full stated endpoint. The locality theorem assumes bounded measurable responses with the stated integral identity and four numerical bounds. [SignAveraging.lean](../N11/SignAveraging.lean) supplies the implication for all finite projective tests. The specific spherical integrals and numerical enclosures are external to Lean.
+[Endpoint.lean](../N11/Wide/Endpoint.lean) proves the comparison to the previous result, the three-part residual inequality, the reciprocal and locality at the full stated endpoint. The locality theorem assumes bounded measurable responses with the stated integral identity and four numerical bounds. [SignAveraging.lean](../N11/SignAveraging.lean) supplies the implication for all finite projective tests. [Identity.lean](../N11/Wide/Identity.lean) removes the identity from the assumptions. `wide_certificate` and `sign_certificate` need only the four numerical bounds, stated for explicit double integrals over the sphere. The numerical enclosures of those integrals are external to Lean.
 
 From the N11 root after `lake exe cache get`, run
 
