@@ -1,0 +1,27 @@
+Historical numerical results from 16 December 2026 (excerpt).
+The current Lean audit and kernel replay are in output/verification.txt at the repository root.
+
+Python 3.9.6
+python3 -B -m unittest test_upper
+........
+----------------------------------------------------------------------
+Ran 8 tests in 2.509s
+
+OK
+
+python3 -B verify.py
+cap 64 intervals
+outside 2048 intervals
+a, b, C (approximate) 0.9980450841484398 0.001894280408939006 2.365779556216446e-05
+beta (approximate) 3.1075378879819706e-05 6.741807479710198e-07 2.897402067585799e-06 5.352317027630329e-06 2.03237494317041e-06 3.805580977957938e-08 1.2841804023057088e-07 5.4743833897250043e-08 1.120257913210995e-08 3.0661672033259254e-14 1.54579921979904e-08
+Bernstein lower estimate (approximate) 1.5180797440935158e-05
+hemisphere cost (approximate) 2.365779556216446e-05
+comparison value (approximate) 0.6923553447729125
+Using the stated external estimates, v_proj < 34617767239/50000000000 and KG(3) > 7221725141/5000000000
+
+SHA-256 from that run for unchanged files, relative to upper/
+fc20775d6f28768781361ff187a09e432d1b094acae2a9df8ed44a15a2d90a71  angular.json
+ee827d67431a0e58b456ca58a02b0e281c2cebffb74b7cdb7016bcb3e3de797e  filters.py
+9ad561a4411460e7af4ec41f3b4c9e7951d8be1242071c3e17a8dd3b05dd30b4  triangle.py
+d1251f3c05415ffbabf3267985715a3c70d58a8f25d8e06ca967bfdc77180110  verify.py
+0efc3677c2de6c69fe8747a6258904bbcde07c1c1e4d21a22dd3dc717ad8bbad  test_upper.py

@@ -1,0 +1,439 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[letterpaper,left=1.05in,right=1.05in,top=1.04in,bottom=1.06in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,hyperref}
+\definecolor{ink}{HTML}{1B3042}
+\definecolor{teal}{HTML}{006961}
+\definecolor{shade}{HTML}{E9F4F2}
+\definecolor{rust}{HTML}{934A1F}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+ pdftitle={A determinant series for the projective Werner threshold}}
+\pagestyle{empty}
+\linespread{1.045}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.8pt}
+\setlength{\fboxsep}{10pt}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\fontsize{20}{24}\selectfont #1\par}}
+\newcommand{\head}[1]{\par\vspace{3pt}{\large\sffamily\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\panel}[1]{\par\noindent\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\vp}{v_{\rm proj}}
+\newcommand{\vd}{v_{\rm POVM}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dx}{\,\mathrm d}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{2pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\titleline{A determinant series for the\\projective Werner threshold}
+{\sffamily\color{teal}Local research draft\quad / \quad 16 December 2026\quad / \quad
+\href{https://openquantumproblems.com/p/N11}{Open Quantum Problems N11}\par}
+Which noisy singlets remain local for all projective Bell tests?
+For $\rho_v=v|\psi^-\rangle\langle\psi^-|+(1-v)I_4/4$, let $\vp$ be the largest visibility $v\in[0,1]$ at which every finite test of this kind on one copy is local. \href{https://arxiv.org/abs/quant-ph/0606138}{Ac\'in, Gisin and Toner}
+identified $\vp=1/K_G(3)$. We give a series for the same real number whose
+coefficients use rational arithmetic and positive roots. No Bell optimization is
+needed to define them.
+
+\head{The formula}
+For an integer $d\ge1$ set $k=4d^5$. Form the rational matrix $H_{d,k}$ by the
+coefficient rules on pages 6--7. Delete its first row and column to obtain
+$H^\circ_{d,k}$, using determinant one in dimension zero. Put
+\[
+ b_d=\left(\frac{\det H_{d,k}}{\det H^\circ_{d,k}}\right)^{1/(2k)},\qquad
+ \gamma_d=\frac{d(d+3)}{d^2+3d+3},\qquad
+ a_d=\frac{d^2}{d^2+3}\,\gamma_d^2 b_d.
+\]
+\panel{\lead{Theorem}\quad Every determinant ratio is positive. With $J\ge0$,
+\[
+ \displaystyle \vp=a_1+\sum_{j=0}^\infty
+       \bigl(a_{2^{j+1}}-a_{2^j}\bigr),\qquad
+ 0\le\vp-a_{2^J}\le 10/4^J.
+\]
+Every increment is strictly positive. At any integer $d\ge1$ one has the
+tighter enclosure $\gamma_d^2 b_d\le\vp\le(1+d^{-2})b_d$.}
+
+\head{What the formula establishes}
+A finite grid reduces the locality question to the radius of a convex body in
+$d$ harmonic coordinates. A moment matrix gives both sides of an estimate
+for that radius. Its entries can be obtained by polynomial arithmetic, without
+constructing the body or finding its supporting planes. Page 9 gives a second
+construction with explicit local responses and Bell coefficients.
+
+The series is an exact representation with a proved truncation error.
+Its matrices grow very quickly. The computed terms give no new digits of the
+threshold. A simpler evaluation of $K_G(3)$ and the separate question of
+locality for arbitrary positive operator-valued measurements remain open.
+
+\newpage
+\titleline{From spin tests to a convex body}
+\head{1\quad Reducing the outcomes to signs}
+Write $S^2$ for the unit sphere in $\R^3$, with uniform probability measure.
+Spin measurements in directions $x,y$ give outcomes $a,b\in\{-1,1\}$ with
+probabilities $(1-abv\,x\cdot y)/4$. Indeed the effects are
+$(I+a\,x\cdot\sigma)/2$ and $(I+b\,y\cdot\sigma)/2$, where $\sigma$ is the Pauli
+triple. The singlet has spin correlation tensor $-I_3$ and both reduced
+states are maximally mixed. White noise contributes $1/4$ to each probability
+before weighting. For finite lists of directions, locality is
+equivalent to the table $(v\,x_i\cdot y_j)_{ij}$ lying in the convex hull of
+$(s_i t_j)_{ij}$ for sign lists $s,t$. Indeed, local responses can be sampled
+in advance. Conversely, output $(\epsilon s_i,-\epsilon t_j)$ with an
+independent shared fair sign $\epsilon$. The marginals and product expectation
+then determine all four probabilities.
+
+A qubit projective measurement is a spin test up to outcome labels and zero
+effects, or it is deterministic. Thus these tables suffice. Each finite list
+gives a closed interval of local visibilities containing zero. Their intersection
+is $[0,\vp]$, including the endpoint.
+
+\head{2\quad A quadrature with antipodal pairs}
+Let $h=d+1$, $m=h^2$, and let $P_j$ be the Legendre polynomial with $P_j(1)=1$.
+For each zero $z$ of $P_h$ take $2h$ longitudes $\phi=\pi a/h$, $0\le a<2h$.
+Use the point and weight
+\[
+ u=(\sqrt{1-z^2}\cos\phi,\sqrt{1-z^2}\sin\phi,z),\qquad
+ \frac{\lambda(z)}{2h},\qquad
+ \lambda(z)=\frac{1}{(1-z^2)P'_h(z)^2}.
+\]
+This integrates Cartesian polynomials of degree at most $2d$ exactly. The
+longitude average removes all nonzero frequencies since $2d<2h$. The surviving
+monomials have even horizontal powers and give polynomials in $z$ of degree
+at most $2d$. The \href{https://dlmf.nist.gov/3.5\#v}{Gauss--Legendre rule}
+for $\dx z/2$ is exact through degree $2h-1$. Keep one $u_i$ from each antipodal
+pair with $w_i=\lambda(z_i)/h$. This folded rule is exact for even functions
+in that polynomial space.
+
+\head{3\quad Keeping the odd harmonics}
+Index $\R^d$ by $\ell\in L=\{1,3,\ldots,2d-1\}$. For two lists of $m$ signs put
+\[
+ X_\ell(s,t)=(2\ell+1)\sum_{i,j=1}^{m} w_i w_j s_i t_j P_\ell(u_i\cdot u_j),
+ \qquad K=\conv\{X(s,t)\}.
+\]
+Set $e=(1,0,\ldots,0)$ and $r=\max\{\rho\ge0:\rho e\in K\}$.
+The body is compact and centrally symmetric since flipping $s$ negates $X$.
+Both $K$ and $r$ depend on $d$.
+
+\newpage
+\titleline{Passing between the grid and all directions}
+\head{4\quad The axial radius bounds visibility}
+First, $K$ spans $\R^d$. A linear relation among all $X$ would make
+$p(t)=\sum_{\ell\in L}c_\ell(2\ell+1)P_\ell(t)$ vanish at every $u_i\cdot u_j$.
+To isolate a given pair, multiply the relation by $s_i t_j$ and average over
+independent uniform signs. Oddness extends the zeros to the full grid.
+For $d=1$ use $p(1)=0$. For $d\ge2$ some latitude has $z^2\ge3/5$, since
+the ratio of the fourth and second latitude moments is $(1/5)/(1/3)$.
+The $h+1$ numbers $z^2+(1-z^2)\cos(\pi a/h)$, $0\le a\le h$, are distinct and
+positive. They and their negatives are zeros. This forces $p=0$ by degree,
+so all $c_\ell=0$. Symmetry now puts zero in the interior and $r>0$.
+
+At visibility $\vp$, the grid has a sign law with $\E s_i t_j=\vp\,u_i\cdot u_j$.
+Write $\ang{f}=\int_{-1}^1 f(t)\dx t/2$. For fixed $u_i$ the polynomial
+$tP_\ell(t)$ is even of degree at most $2d$. Exact integration gives
+\[
+ \E X_\ell=(2\ell+1)\vp\ang{tP_\ell}=\vp\,\mathbf 1_{\ell=1}.
+\]
+Hence $\vp\le r$. Also $r\le1$. In fact $\sum_i w_i u_i u_i^{\mathsf T}=I_3/3$
+by quadrature, so Cauchy--Schwarz against any unit vector gives
+$\|\sum_i w_i s_i u_i\|\le1/\sqrt3$, and likewise for $t$. Thus $|X_1|\le1$.
+
+\head{5\quad A nonnegative averaging kernel}
+Set $c_j=h-j$ for $0\le j\le h$, and put
+\[
+ q(t)=\sum_{j=0}^{h-1}(2j+1)c_jP_j(t),\qquad
+ N=\ang{q^2}=\sum_{j=0}^{h-1}(2j+1)c_j^2
+ =\frac{h(h+1)(h^2+h+1)}{6},\quad R=\frac{q^2}{N}.
+\]
+The recurrence $(2j+1)tP_j=(j+1)P_{j+1}+jP_{j-1}$, omitting the final term
+at $j=0$, gives $\ang{tq^2}=2\sum_{j=0}^{h-1}(j+1)c_jc_{j+1}$. Consequently
+\[
+ \ang{(1-t)q^2}=\sum_{j=0}^{h-1}(j+1)(c_j-c_{j+1})^2
+ =h(h+1)/2,\qquad \ang{tR}=\gamma_d .
+\]
+Since $R$ is nonnegative of degree $2d$ with average one, its odd part
+$R_o(t)=(R(t)-R(-t))/2$ defines response means
+\[
+ F_s(x)=\sum_i w_i s_i R_o(x\cdot u_i),\qquad
+ |F_s(x)|\le\sum_i w_i\,\frac{R(x\cdot u_i)+R(-x\cdot u_i)}2=1 .
+\]
+The last equality uses the even part of $R$ and the folded rule.
+
+\newpage
+\titleline{A local model and a boundary measure}
+\head{6\quad A shared rotation recovers the spin correlation}
+Let $g_\ell=\ang{RP_\ell}$. Then $R_o=\sum_{\ell\in L}(2\ell+1)g_\ell P_\ell$,
+with $g_1=\gamma_d$. For a uniform rotation $O$ and unit vectors $x,y,u,w$,
+\[
+ \E_O\,P_\ell(Ox\cdot u)P_j(Oy\cdot w)
+ =\frac{\mathbf 1_{\ell=j}}{2\ell+1}\,P_\ell(x\cdot y)P_\ell(u\cdot w).
+\]
+Indeed, condition on $Ox=a$. Averaging the second factor on the latitude
+$Oy\cdot a=x\cdot y$ leaves $P_j(x\cdot y)P_j(a\cdot w)$ by the
+\href{https://dlmf.nist.gov/14.30\#E9}{spherical harmonic addition theorem}.
+The same identity and orthogonality give the integral against
+$P_\ell(a\cdot u)$ on the sphere. The formula at the two degenerate latitudes
+follows by continuity.
+
+Draw $s,t$ from a law with $\E X=r e$, independently of $O$. Alice and Bob
+sample signs independently conditional on these shared variables, with means
+$F_s(Ox)$ and $F_t(Oy)$. The correlation is
+\[
+ \E F_s(Ox)F_t(Oy)=\sum_{\ell\in L} g_\ell^2\,\E X_\ell\,P_\ell(x\cdot y)
+ =\gamma_d^2 r\,x\cdot y .
+\]
+The shared flip and Bob's reversal from page 2 give the full probabilities.
+Thus $\gamma_d^2r\le\vp\le r$. In particular $\vp>0$.
+
+\head{7\quad A probability law that reaches every boundary point}
+Now take $X^{(1)},\ldots,X^{(d)}$ independently from uniform independent sign
+lists on both sides. Independently let $U$ be uniform on $S^{d-1}\subset\R^d$
+and form
+\[
+                   Z=\sum_{i=1}^d U_i^2 X^{(i)}.
+\]
+The support lies in $K$ and contains its boundary. Each boundary point belongs to
+a supporting face of dimension at most $d-1$. That face is the convex hull of
+the generating points on the supporting plane. By Carath\'eodory's theorem in
+the face, at most $d$ of them suffice. Take square roots of the weights and
+pad with zeros to get a point of $S^{d-1}$.
+
+Each specified tuple of sign lists has probability $2^{-2md}$. Every neighborhood
+of the chosen $U$ has positive spherical measure. Continuity therefore puts the
+boundary point in the support, even if its individual probability is zero.
+This includes $d=1$, where $U^2=1$.
+
+\newpage
+\titleline{How determinants detect the radius}
+\head{8\quad A normalized polynomial of least mean square}
+For any $k\ge1$ index the rows and columns by multi-indices
+$\alpha\in\N^d$ of total degree $k$, starting with $(k,0,\ldots,0)$. Define
+\[
+ H_{\alpha\beta}=\E Z^{\alpha+\beta},\qquad
+ B_{d,k}=\left(\frac{\det H}{\det H^\circ}\right)^{1/(2k)}.
+\]
+For a homogeneous polynomial $p(z)=\sum_\alpha c_\alpha z^\alpha$ the quadratic
+form is $\E p(Z)^2$. If this vanishes, $p$ vanishes on the support by continuity.
+Every ray from the interior point zero meets the boundary of $K$, so homogeneity
+forces $p$ to vanish everywhere. Thus $H$ is positive definite.
+
+The condition $p(e)=1$ fixes the first coefficient. Completing the square in
+the other coefficients gives the Schur complement of $H^\circ$,
+\[
+ B_{d,k}^{2k}=\min_{p(e)=1}\E p(Z)^2 .
+\]
+All polynomials here are homogeneous of degree $k$. A supporting functional at
+$r e$ can be normalized to $L(e)=1$, because zero is interior and $r>0$.
+Symmetry gives $|L|\le r$ on $K$. Testing $p=L^k$ yields $B_{d,k}\le r$.
+
+\head{9\quad The reverse inequality}
+Fix a tuple and a point $u_0\in S^{d-1}$ giving $Z=r e$ as on page 4. Holding
+the tuple fixed, $f(u)=p(\sum_i u_i^2 X^{(i)})$ is homogeneous of degree $2k$
+and $f(u_0)=r^k$. The space of such homogeneous polynomials on the sphere has
+dimension $D=\binom{2k+d-1}{d-1}$, since restriction is injective by homogeneity.
+For any orthonormal basis in spherical probability measure, the sum of its
+squares is basis independent. Orthogonal invariance makes the sum constant,
+and its integral is $D$. Cauchy--Schwarz therefore gives
+$|f(u_0)|^2\le D\,\E_U f(U)^2$.
+
+The selected tuple contributes $2^{-2md}\E_U f(U)^2$ to the full mean square.
+Apply this to the minimizer to obtain
+\[
+ \boxed{\displaystyle
+ B_{d,k}\le r\le\left(2^{2md}\binom{2k+d-1}{d-1}\right)^{1/(2k)}B_{d,k}.}
+\]
+The choice of $k$ on page 7 controls the cost of fixing one tuple.
+
+\newpage
+\titleline{Rational coefficients without an optimization}
+The following finite rules define the entries of $H$ directly. Write
+$(a)_n=a(a+1)\cdots(a+n-1)$, $(a)_0=1$, and $\eta!=\prod_i\eta_i!$.
+
+\head{10\quad Cartesian moments}
+Work in $A=\Q[z]/(P_h)$ and let $\lambda$ be the inverse of $(1-z^2)P'_h(z)^2$
+in $A$. The inverse exists since the roots are simple and interior. For
+$\mu=(p,q,r')\in\N^3$ of even total degree put $T_b(\mu)=0$ if any entry is odd.
+Otherwise let
+\[
+ \begin{split}
+ C_h(p,q)&=2^{-p-q}\sum_{i=0}^p\sum_{j=0}^q
+ (-1)^{q/2+j}\binom pi\binom qj\mathbf 1_{\,2h\mid p+q-2i-2j},\\
+ T_b(\mu)&=h^{1-b}C_h(p,q)\Tr_A\!\left(\lambda^b z^{r'}(1-z^2)^{(p+q)/2}\right).
+ \end{split}
+\]
+The trace of multiplication is the sum over roots by diagonalization.
+The first formula averages $\cos^p\phi\sin^q\phi$ by expanding in exponentials.
+Reflections kill odd powers. Summing over the full grid and dividing by two
+therefore gives $T_b(\mu)=\sum_i w_i^b u_i^\mu$ in multi-index notation.
+
+\head{11\quad Moments of one copy}
+Use $\kappa_{2a}=1-\sum_{j=1}^{a-1}\binom{2a-1}{2j-1}\kappa_{2j}$ for $a\ge1$.
+For multi-indices $\nu_1,\ldots,\nu_s$ of odd total degrees define
+\[
+ D(\nu_1,\ldots,\nu_s)=
+ \sum_{\pi}\prod_{B\in\pi}\kappa_{|B|}
+ T_{|B|}\Big(\sum_{j\in B}\nu_j\Big),
+\]
+summing over set partitions with even block sizes, including the empty partition
+when $s=0$. Expand $(2\ell+1)P_\ell(x\cdot y)=\sum_\nu c_{\ell\nu}x^\nu y^\nu$.
+List $\alpha_\ell$ copies of each $\ell\in L$ as $\ell_1,\ldots,\ell_s$ and set
+\[
+ M_\alpha=\sum_{\nu_1,\ldots,\nu_s}
+ \Big(\prod_{j=1}^s c_{\ell_j\nu_j}\Big)D(\nu_1,\ldots,\nu_s)^2.
+\]
+Indeed, expanding the $T$ factors assigns a grid label to each block. For a
+fixed assignment to the $s$ slots, group partitions by equal labels. The
+sum of products of $\kappa$ within a label class equals one for even size by
+the recursion, grouping by the block of its first slot. It is zero for odd
+size. These are exactly the expectations of products of independent fair
+signs. Independent left and right lists give the square, so $M_\alpha=\E X^\alpha$.
+
+\newpage
+\titleline{Forming the series and bounding its tail}
+\head{12\quad Mixing the copies}
+For $|\alpha|=|\beta|=k$ and $\eta=\alpha+\beta$, the final coefficient rule is
+\[
+ H_{\alpha\beta}=
+ \frac{\eta!}{(d/2)_{|\eta|}}\,[x^\eta]\!
+ \left(\sum_{|\xi|\le2k}\frac{(1/2)_{|\xi|}}{\xi!}\,M_\xi x^\xi\right)^{\!d}.
+\]
+Expand $Z^\eta$ by the multinomial theorem. For nonnegative integers
+$n_i$ the relevant spherical moments are
+\[
+ \E\prod_i U_i^{2n_i}=\frac{\prod_i(1/2)_{n_i}}{(d/2)_{\sum_i n_i}} .
+\]
+Write a standard Gaussian vector as its independent radius times its
+direction and take even moments to obtain this identity. Independence of the
+copies then gives the matrix formula. Every operation up to the final determinant root
+is rational. Higher moments use the actual discrete grid through $T_b$, with
+no assumption that quadrature is exact beyond degree $2d$.
+
+\head{13\quad An explicit choice of degree}
+For $k=4d^5$ the binomial factor on page 5 is at most
+$(8d^5+d-1)^{d-1}\le2^{5d(d-1)}$, since $d\le2^{d-1}$. Also
+\[
+ 8d^3-2d(d+1)^2-5d(d-1)=3d(d-1)(2d-1)\ge0 .
+\]
+Thus the whole factor under the root is at most $2^{8d^3}$.
+Taking the $2k$-th root gives $2^{1/d^2}\le1+d^{-2}$ by Bernoulli's inequality.
+Combining pages 4 and 5 proves $\gamma_d^2 b_d\le\vp\le(1+d^{-2})b_d$.
+This interval has width at most $7/d^2$ since $b_d\le1$ and
+$1-\gamma_d^2\le6/d^2$.
+
+\head{14\quad Positive increments}
+Let $F(d)=d^2/(d^2+3)$ and $G(d)=F(d)\gamma_d^2/(1+d^{-2})$.
+Then $G(d)\vp\le a_d\le F(d)\vp$. The product of three factors in $[0,1]$
+has deficit at most the sum of their deficits, so $1-G(d)\le(3+6+1)/d^2$.
+Moreover $G(2d)>F(d)$. With denominator
+$(d^2+3)(4d^2+1)(4d^2+3)(4d^2+6d+3)^2$, the numerator of their difference,
+written in $x=d-1$, is
+\[
+ \begin{split}
+ 485+5926x+22889x^2+43684x^3+47276x^4\\
+ {}+30064x^5+10880x^6+1984x^7+128x^8 .
+ \end{split}
+\]
+Since $\vp>0$, $a_{2d}>a_d$. The first $J$ increments together with $a_1$
+sum to $a_{2^J}$, and $\vp-a_{2^J}\le10/4^J$. This proves the theorem.
+
+\newpage
+\titleline{Operational meaning and numerical checks}
+\head{15\quad The two sides of the threshold}
+Let $s$ denote the series on page 1. For $v<s$, some $\gamma_d^2 b_d$ exceeds
+$v$. Section 6 supplies a model at $\gamma_d^2r\ge\gamma_d^2b_d$. Mixing it with
+independent fair noise gives one at $v$. Closure for every fixed finite Bell
+test includes $v=s$. For $v>s$, some $(1+d^{-2})b_d$ is less than $v$.
+The corresponding finite grid is a witness, since locality would imply
+$ve\in K$ and $v\le r\le(1+d^{-2})b_d$.
+
+One may also ask for a single hidden-variable law at the endpoint. The space
+of pairs of sign assignments to all directions is compact in the product
+topology. Probability laws on it are weak-star compact by the representation
+theorem for positive linear functionals on continuous functions. Correlation
+constraints are closed cylinder conditions. Any finite subset is satisfied
+by extending the corresponding finite assignments arbitrarily elsewhere.
+Compactness gives a simultaneous law. For each fixed setting the response is a continuous coordinate function of the hidden variable.
+
+\head{16\quad Arbitrary POVMs are a separate threshold}
+Define $\vd$ as the supremum of $v\in[0,1]$ such that for all finite lists of
+finite-outcome local POVMs $\{E_{a|x}\}_a$ and $\{F_{b|y}\}_b$, the table
+$\Tr[\rho_v(E_{a|x}\otimes F_{b|y})]$ is a convex mixture of deterministic
+local outcome tables. Here each effect is positive and the effects of each
+measurement sum to the identity. Projectors are allowed, so $\vd\le s$.
+The argument does not establish equality. Both definitions use a single
+copy without filtering, postselection or auxiliary entanglement.
+
+\head{17\quad What has been computed}
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$d$ & $k$ & Rows of $H$ & $b_d$ & $a_d$\\
+\midrule
+1 & 4 & 1 & 0.695262560765 & 0.056756127409\\
+2 & 128 & 129 & 0.710622998687 & 0.240278275126\\
+4 & 4,096 & 11,470,030,849 & \multicolumn{2}{c}{Uncomputed}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Decimals are truncated. Directly $b_1^8=14313/262144$. At $d=2$ an exact
+integer calculation gives
+$\lfloor10^{36}b_2\rfloor=710622998687744488184377076226976859$.
+These are checks on the formula. The independent local bound
+$\vp\ge0.691955446332438414673519$ comes from a different harmonic certificate.
+
+The companion Lean file checks the determinant minimization, the degree
+estimate and the convergence argument conditional on the geometric bounds.
+The quadrature, rotation, probability law and coefficient derivation are
+mathematical arguments outside that formal check.
+
+\newpage
+\titleline{One polynomial gives both bounds}
+\head{18\quad A second construction from the same moments}
+A single real solution of a polynomial system gives both a local model and
+a Bell inequality. The system uses the same moments as the determinant. Keep the grid on page 2, take $p=2d^2m$, and set
+\[
+ P(y)=\E(y\cdot X)^p=\sum_{|\alpha|=p}\frac{p!}{\alpha!}M_\alpha y^\alpha,
+ \qquad y_1=1,\quad \partial_\ell P(y)=0\quad(\ell\in L,\ \ell>1).
+\]
+Here $X$ uses a uniform sign pair and the $M_\alpha$ come from page 6.
+The system has a unique real solution. Indeed, $P$ is positive on the unit
+sphere since $X$ spans, hence coercive by homogeneity. Along any nonconstant
+line some $y\cdot X$ varies, so its even power is strictly convex. The sum
+therefore has a unique stationary point on the indicated affine plane.
+
+Write $W=y\cdot X$ and $T=P(y)^{1/p}$. Differentiation gives zero for all but
+the first coordinate of $\E XW^{p-1}$. Taking the dot product with $y$ shows
+\[
+                     \E XW^{p-1}=T^p e .
+\]
+\lead{Local model.} Give each pair $(s,t)$ mass $2^{-2m}|W/T|^{p-1}$, reversing
+$s$ when $W<0$. The total is at most one by H\"older. Fill any unused mass
+with uniform pairs. The identity above gives mean $T e$ for this new law.
+Section 6 now realizes $\gamma_d^2 T$, and $T\le1$ by the bound on $X_1$.
+
+\lead{Bell test.} Reverse Bob's sign as on page 2 and score the resulting
+correlation table with
+\[
+ A_{ij}=w_iw_j\sum_{\ell\in L}y_\ell(2\ell+1)P_\ell(u_i\cdot u_j).
+\]
+The Werner score is $v$ by quadrature. Each deterministic score is $W$, with
+$|W|^p\le2^{2m}T^p$ since each sign pair has probability $2^{-2m}$. Hence
+\[
+ \gamma_d^2 T\le\vp\le 2^{1/d^2}T,\qquad
+ (2^{1/d^2}-\gamma_d^2)T\le 7/d^2 .
+\]
+For any distance $\delta>0$ from the threshold, $d>\sqrt{7/\delta}$ suffices
+on either side, using $(d+1)^2$ test settings per party on the nonlocal side.
+
+At $d=2$ we have $p=72$. Bisection isolates the unique real root of the
+derivative of $P(1,y_3)$. The tangent at the left endpoint bounds the
+minimum from below, while the value at that endpoint bounds it from above.
+\[
+ -0.252438790<y_3<-0.252438789,\qquad 0.684175877<T<0.684175878 .
+\]
+This small example gives only $0.40483779\le\vp\le0.81362683$.
+\end{document}

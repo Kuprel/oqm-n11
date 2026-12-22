@@ -1,0 +1,5 @@
+/inputs.zip
+/profiles
+__pycache__/
+/.lake/
+.DS_Store

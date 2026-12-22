@@ -1,0 +1,96 @@
+Historical numerical results from 16 December 2026 (excerpt).
+The current Lean audit and kernel replay are in output/verification.txt at the repository root.
+
+N11 degree-2047 certificate, local checks 16 December 2026, macOS arm64
+Python 3.9.6
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+
+python3 -B -u -m unittest test_verify test_response test_dense test_wide
+----------------------------------------------------------------------
+Ran 35 tests in 56.625s
+
+OK
+python3 -B -m unittest test_upper test_moments (upper/)
+.............
+----------------------------------------------------------------------
+Ran 13 tests in 13.047s
+
+OK
+CXX=clang++ python3 -B wide/rebuild.py
+Grid SHA-256 013c1402d687d37b294e765a362d7f28a6933571382f53a6605d6744848d7ef6
+Matched all 1024 rows for all 178 components.
+Combined SHA-256 b59230a13bfbef66d2092d53f34d8b8e018e1cc5633903798dd2a418916ee078
+python3 -B wide/zones.py
+All 164 zonal columns checked at 4000 degrees.
+Projection stream SHA-256 4e271f8176d74b94ffe5f60efd71944ba98a465a79234fb07eeceeec6cd618e8
+Combined zonal SHA-256 e01f3abc5f0ba7fcf05d19d38f7caa4b865f847c5bbb3ae49b3b8682738ce1a6
+python3 -B verify_wide.py
+Without oscillating signs
+Probability denominator 999999999999999865
+Units of 10^-24
+First coefficient >= 691983028103682800770077
+Residual through 2047 <= 1635946694053898012
+Plain ordinary tail <= 47941006729452031
+Corrected ordinary tail <= 43288926273327736
+Oscillating tail <= 0
+Lower numerator before correction 691981344215982017420034
+Lower numerator after correction 691981348868062473544329
+Including oscillating signs
+Probability denominator 1000000000000000023
+Units of 10^-24
+First coefficient >= 691982744177232773758566
+Residual through 2047 <= 1330707253466806737
+Plain ordinary tail <= 48013134579043604
+Corrected ordinary tail <= 43349225854936278
+Oscillating tail <= 12755659957755943
+Lower numerator before correction 691981352701184770152282
+Lower numerator after correction 691981357365093494259608
+python3 -B cross_wide.py
+Without oscillating signs
+Direct sums agree for all 4000 character multipliers.
+Independent estimates in units of 10^-24 691983028103682800770077 1635946694053898012 47941006729452031 43288926273327736 0
+Independent lower numerator 691981348868062473544329
+Including oscillating signs
+Direct sums agree for all 4000 character multipliers.
+Independent estimates in units of 10^-24 691982744177232773758566 1330707253466806737 48013134579043604 43349225854936278 12755659957755943
+Independent lower numerator 691981357365093494259608
+python3 -B limit_wide.py
+Checked 182 columns over 625 angular intervals, depth 18
+Included all 158 alternating pairs by the first-coefficient test.
+Enlarged family coefficient margin < 69198245 / 10^8
+Room above the current lower bound < 1092634906505740392 / 10^24
+The polygon comparison is in ../upper/moments.txt. The cap estimate remains external.
+
+SHA-256 from that run for unchanged files, relative to the repository root
+1aa197ba86b0eb84d1d57f217fd04ef38f939f2fb651cc2793c49a178b37c667  verify_wide.py
+03aef57b0deff00e7eac57ad0f54809dbd5eefcd4c75e6cf98a81dbba2d1859b  cross_wide.py
+f8315a132e2347711d45b0b11b755bce344219e8720eb5004cfce4ca893525bf  test_wide.py
+9b5f7ed4004f8a9178507a18e0dc21972d6a4b893dc4518bd59c8270623ba8dd  limit_wide.py
+7acc6c4a3739cbab70acfaa064cd0e839e66a4a62c4206c2190283417008fe34  verify.py
+14c9b16ac5750c4ef1d9bfa0a8d76ac7b12ef59505f007e9715ec2341ea7aa49  verify_response.py
+aa770c8502a1a751ee446c3db351e809530f8ca6c28b5022e81d067b670d1afc  verify_dense.py
+2933774f71ecd58c84da1d7ecd2256f0f9c1eef40f314fec0287a122f3ee6c83  cross_dense.py
+4d96a75250a6d60f822c0fa34f95e3824bdc1ce3f00c521a8eb18f0ee1105051  strip.py
+611e8d556ef6cd4b09e1dd97139789f5a209f5e972e738a5829b5cbd95c6506c  dense/signs.json
+b0793b19f8c6184308b213538d85c8e6608b23364166cc1263b99ad98401a53d  dense/prices.json
+6da0b4f307480f5273908e09fc77da4bd8468f8c52306a32f487754a4b657357  dense/dense.cpp
+8b1ed2cf8a6986455423feffea7430e0bf18e3eed56311029f007f04a8abab04  dense/coefficients.txt
+14b98a46d867708c09bfd75c2ee46b37bdd200052a1782eef5893228b183a820  upper/moments.py
+e48c2231cf67a9ea74d067829f403c5c0350e7b64e23aee9957eba8d10bd2cfd  upper/polygon_weights.json
+0fb2d51f3350a542b7f55dbc18ea9ce685e2ba307a6f2fcad963d02790929f74  upper/test_moments.py
+a7e73b6b29a31fa0ac2f44f8872477ffc5894c816bb003a854ade6bd3b79d8b2  wide/zones.py
+9615bc6da204af091df04c18dd98fb1cdec5c0b88514771b67c720a20823f519  wide/zones.cpp
+28d958c1e9f4ba3935e2b9697506478ff7845a7e11f49af2a834bb6f3c182d90  wide/functional.json
+d539f0cdad0878d433d8e8cb5205029a8f45c83b90c6ae204d50dd52446c2722  wide/law.json
+83711b14cfc3f0db5a73567710a2a5eea963e58874e2396d7caadb93fd0e5ec5  wide/prices.json
+e01f3abc5f0ba7fcf05d19d38f7caa4b865f847c5bbb3ae49b3b8682738ce1a6  wide/zones.json
+60dcbfb14a77ea0751988ef79cebf8ca39f37955afb0b9d948cfbbc2d9993db6  wide/coefficients.txt
+a632c3ee05a8fa963dc917a8b5dd1279473f97bb61208ac7af9752e7d080ba48  dense/strip.json
+b48db78821df85a20798b8477382629bbe0654f091b931fa9b3fe26e1645edb9  test_verify.py
+9ba3aa3260913cf0d2a37b2aa7ec874e4e56c4a87d4ec9d88adaa4a6a1a2bfeb  test_dense.py
+ffaa117cbba8b994ca594fdbf5aeae41b6dad6ac0868965f600c9663ac2c81af  test_response.py
+d1251f3c05415ffbabf3267985715a3c70d58a8f25d8e06ca967bfdc77180110  upper/verify.py
+ee827d67431a0e58b456ca58a02b0e281c2cebffb74b7cdb7016bcb3e3de797e  upper/filters.py
+9ad561a4411460e7af4ec41f3b4c9e7951d8be1242071c3e17a8dd3b05dd30b4  upper/triangle.py
+0efc3677c2de6c69fe8747a6258904bbcde07c1c1e4d21a22dd3dc717ad8bbad  upper/test_upper.py
+fc20775d6f28768781361ff187a09e432d1b094acae2a9df8ed44a15a2d90a71  upper/angular.json

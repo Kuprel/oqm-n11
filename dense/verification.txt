@@ -1,0 +1,88 @@
+Historical numerical results from 16 December 2026 (excerpt).
+The current Lean audit and kernel replay are in output/verification.txt at the repository root.
+
+N11 dense certificate
+Local checks on 16 December 2026, macOS arm64
+Python 3.9.6
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+
+python3 -B -m unittest test_verify test_response test_dense
+followed by python3 -B -m unittest test_upper in upper/
+..........................
+----------------------------------------------------------------------
+Ran 26 tests in 10.378s
+
+OK
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.120s
+
+OK
+
+python3 -B verify_dense.py --profiles <compiled dense/dense.cpp>
+Temporary little-endian grid SHA-256 2e5371606996a27fb5e138238f5e8e5f604cfe78610b44f92fbf9ee26cb9dbc7
+All dense projection intervals rebuilt from heights.
+Components, latitudes, positive weights 178 102 4026
+Probability denominator 999999999999999914
+Units of 10^-24
+First coefficient >= 691979399732257324887814
+Absolute residual <= 548954057453775980
+Tail before correction <= 486063406376775772
+Tail after correction <= 462030803713397021
+Lower numerator before correction 691978364714793494336062
+Lower numerator after correction 691978388747396157714813
+v_proj >= 691978388747396157714813 / 1000000000000000000000000 and K_G(3) < 1.445131837
+
+python3 -B cross_dense.py
+Direct character sums agree for all 4000 odd degrees.
+Independent lower numerator before correction 691978364714793494336062
+Independent lower numerator after correction 691978388747396157714813
+
+python3 -B fixed_shapes.py
+Proved over 284 intervals with maximum depth 16
+Fixed-pair visibility margin < 69198213 / 100000000
+Remaining improvement for these pairs < 3741252603842285187 / 10^24
+
+python3 -B strip.py
+Both exact strip projection formulas agree on all 512 degrees.
+Strip weight 18188736732106 / 9999999999999999629
+Units of 10^-24
+First coefficient >= 691979399906070189138850
+Absolute residual <= 549130094407507887
+Tail before correction <= 486048427594113753
+Tail after correction <= 462015430659134772
+Lower numerator before correction 691978364727548187517210
+Lower numerator after correction 691978388760545122496191
+Gain over the sector mixture 13148964781378
+Direct character sums agree for all 4000 odd degrees.
+Independent lower numerator before correction 691978364727548187517210
+Independent lower numerator after correction 691978388760545122496191
+
+Upper-bound cross-check in upper/ with the two external inputs of upper/README.md
+python3 -B verify.py
+Using the stated external estimates, v_proj < 34617767239/50000000000 and KG(3) > 7221725141/5000000000
+
+Development comparisons with the earlier high precision recurrence
+height_denominator orders_from_zero count min_difference max_difference (units of 2^-45)
+512 40 20562300 -1 2
+128 1024 66977280 -1 2
+
+SHA-256 from that run for unchanged files, relative to the repository root
+7acc6c4a3739cbab70acfaa064cd0e839e66a4a62c4206c2190283417008fe34  verify.py
+14c9b16ac5750c4ef1d9bfa0a8d76ac7b12ef59505f007e9715ec2341ea7aa49  verify_response.py
+aa770c8502a1a751ee446c3db351e809530f8ca6c28b5022e81d067b670d1afc  verify_dense.py
+2933774f71ecd58c84da1d7ecd2256f0f9c1eef40f314fec0287a122f3ee6c83  cross_dense.py
+cb66b85104be79bc9108a348912e09cd56772b435589a83ce938887a4bea92a4  fixed_shapes.py
+4d96a75250a6d60f822c0fa34f95e3824bdc1ce3f00c521a8eb18f0ee1105051  strip.py
+9ba3aa3260913cf0d2a37b2aa7ec874e4e56c4a87d4ec9d88adaa4a6a1a2bfeb  test_dense.py
+b48db78821df85a20798b8477382629bbe0654f091b931fa9b3fe26e1645edb9  test_verify.py
+ffaa117cbba8b994ca594fdbf5aeae41b6dad6ac0868965f600c9663ac2c81af  test_response.py
+0efc3677c2de6c69fe8747a6258904bbcde07c1c1e4d21a22dd3dc717ad8bbad  upper/test_upper.py
+6da0b4f307480f5273908e09fc77da4bd8468f8c52306a32f487754a4b657357  dense/dense.cpp
+e5d64eebc783d3f06bf1db95d03eac3034f0cb28e7885e97104a027eae66398d  dense/functional.json
+b0793b19f8c6184308b213538d85c8e6608b23364166cc1263b99ad98401a53d  dense/prices.json
+611e8d556ef6cd4b09e1dd97139789f5a209f5e972e738a5829b5cbd95c6506c  dense/signs.json
+a632c3ee05a8fa963dc917a8b5dd1279473f97bb61208ac7af9752e7d080ba48  dense/strip.json
+8b1ed2cf8a6986455423feffea7430e0bf18e3eed56311029f007f04a8abab04  dense/coefficients.txt
+d1251f3c05415ffbabf3267985715a3c70d58a8f25d8e06ca967bfdc77180110  upper/verify.py
+fc20775d6f28768781361ff187a09e432d1b094acae2a9df8ed44a15a2d90a71  upper/angular.json
