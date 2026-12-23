@@ -2,7 +2,7 @@
 
 A [certificate with free sign patterns](cells/README.md) gives the computer-assisted lower bound **$v_{\rm proj}\ge 0.691983842665865390048915$**, hence $`K_G(3)\lt 1.445120447`$. It covers single-copy projective measurements on the two-qubit Werner state. The [paper](paper.md) gives the whole proof in one place, including the step from finite lists of directions to all directions. The sharp value remains open. [Reading order](#reading-order-and-credits) and credits are at the end.
 
-The lower bound was submitted to Open Quantum Problems on 22 December 2026 as [issue 192](https://github.com/jpbruneton/open_quantum_problems/issues/192), first at $0.691981357365$. It has not been reviewed yet.
+The lower bound was submitted to Open Quantum Problems on 22 December 2026 as [issue 192](https://github.com/jpbruneton/open_quantum_problems/issues/192), first at $0.691981357365$. It was withdrawn the same day, before any review, because the improvement is small. No error was found.
 
 The [angular upper bound](upper/README.md) has a [local check of the small-moment case](upper/MOMENTS.md). The remaining numerical input is the cap estimate from [Pokutta’s dyadic rotations](https://lemmata.iol.berlin/grothendieck-lower-bounds/dyadic-rotations). The exhaustive rotation search behind that estimate has not been rerun here. With that input the interval is
 
