@@ -2,7 +2,7 @@
 
 Brett Kuprel, 22 December 2026
 
-**Abstract.** We prove that the two-qubit Werner state with singlet weight at most $0.691983842665865390048915$ is Bell local for all projective measurements, so $K_G(3)\lt 1.445120447$. The proof is computer-assisted. Pairs of sign functions on the sphere are averaged over random rotations, and the resulting correlation is a finite Legendre sum whose coefficients are bounded with integer arithmetic. This paper contains the whole argument, including the step from finite lists of directions to all directions at once. The analytic part, including that step, is checked in Lean. The numerical bounds on the coefficients are checked by integer programs.
+**Abstract.** We prove that the two-qubit Werner state with singlet weight at most $0.691983842665865390048915$ is Bell local for all projective measurements, so $K_G(3)\lt 1.445120447$. The proof is computer-assisted. Pairs of sign functions on the sphere are averaged over random rotations, and the resulting correlation is a finite Legendre sum whose coefficients are bounded with integer arithmetic. This paper contains the whole argument, including the step from finite lists of directions to all directions at once. The reduction to three bounds on the coefficients, including that step, is checked in Lean. The three bounds are checked by integer programs that use formulas and error estimates proved in this paper.
 
 ## 1. Result
 
@@ -295,9 +295,10 @@ The last line is the first minus the other two, and it is $10^{24}r_0$. The comp
 | Theorem 7 | `Mixture.identity` in [Response](N11/Average/Response.lean) | |
 | Theorem 8, from finite lists to all directions | `one_model` and `born_model` in [AllDirections](N11/AllDirections.lean) | |
 | Cell patterns are measurable, bounded and odd | [Cells/Signs](N11/Cells/Signs.lean) | |
-| Theorem 1 for all directions, given the three bounds of Section 8 | `pattern_certificate` in [Cells/Identity](N11/Cells/Identity.lean) | |
+| Theorem 1 at $v=r_0$ for all directions, given the three bounds of Section 8 | `pattern_certificate` in [Cells/Identity](N11/Cells/Identity.lean). Smaller $v$ follow by `projective_threshold` and `born_model` | |
 | Lemma 9 and the energy argument of Lemma 10, as separate inequalities | [Stability](N11/Dense/Stability.lean), [HarmonicTail](N11/HarmonicTail.lean) | |
 | Formulas (5) to (7) and their rounding errors | not formalized | [rebuild.py](cells/rebuild.py) |
+| The relations (4) and the tail bound (8) | not formalized | |
 | The three bounds of Section 8 | not formalized | [verify_cells.py](verify_cells.py), [cross_cells.py](cross_cells.py) |
 
 In Lean the coefficient $c_n(f,g)$ is defined as $`(2n+1)\iint f(u)g(w)P_n(u\cdot w)\,d\sigma\,d\sigma`$. The measure $\sigma$ is the image of Haar measure on $O(3)$, and `surface_unique` proves that it is the only rotation-invariant probability measure on the sphere. The Lean proofs use only the axioms `propext`, `Classical.choice` and `Quot.sound`. The proofs of Lemmas 4 to 6 there are elementary and do not use spherical harmonics.

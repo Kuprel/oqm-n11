@@ -58,4 +58,4 @@ The search began near the $\lambda$ that is best at degrees up to 43, because th
 
 ## Lean scope
 
-[Cells/Signs](../N11/Cells/Signs.lean) proves that every cell pattern is measurable, bounded by one and odd. [Cells/Identity](../N11/Cells/Identity.lean) proves the bound, and one local model for all directions, from the three numerical bounds in the table. Those bounds and the projection program are checked outside Lean.
+[Cells/Signs](../N11/Cells/Signs.lean) proves that every cell pattern is measurable, bounded by one and odd. [Cells/Identity](../N11/Cells/Identity.lean) proves the bound, and one local model for all directions, from the three numerical bounds in the table. It holds for any mixture of cell patterns. The certificate is the case `H = 512` and `N = 1024`, half the number of sectors, with one index for each pair and latitude. Its weight is the product of the two normalized weights in `law.json`. The patterns are not in Lean. Those bounds and the projection program are checked outside Lean.

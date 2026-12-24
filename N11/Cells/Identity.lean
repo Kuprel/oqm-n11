@@ -8,6 +8,10 @@ import N11.AllDirections
 Three numerical bounds on the explicit coefficients of one finite
 mixture remain as hypotheses. Everything else is proved, including the
 step to all directions.
+
+The theorems hold for any such mixture. The certificate is the case
+H = 512, N = 1024 with one index for each of its 461 pairs and 12
+latitudes. Its patterns are in cells/patterns.txt.xz, not in Lean.
 -/
 namespace N11.TangentScore
 open GrothendieckThree MeasureTheory WernerLocality Set
@@ -18,7 +22,7 @@ def cellEndpoint : ℝ := 691983842665865390048915 / 10^24
 theorem cell_improvement : wideEndpoint < cellEndpoint := by
   norm_num [wideEndpoint, cellEndpoint]
 
-/-- The three inequalities checked by `verify_cells.py`. -/
+/-- The three inequalities that `verify_cells.py` checks for the certificate. -/
 structure CellBounds (m : Mixture) : Prop where
   first : 691984116372765256466749 / (10:ℝ)^24 ≤ m.coeff 4000 rotationWeight 1
   low : ∑ k : Terms, (if degree k ≤ 2047 then |m.coeff 4000 rotationWeight (degree k)| else 0) ≤
